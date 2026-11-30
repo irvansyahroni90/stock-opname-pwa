@@ -123,7 +123,7 @@ const COLORS = {
   iconStockFg: "#2E7D51",
 };
 
-const KAS_FONT = "'Poppins', system-ui, sans-serif";
+const KAS_FONT = "'Outfit', system-ui, sans-serif";
 
 // Warna pendar saat transaksi dituju dari beranda/notifikasi.
 const HIGHLIGHT_RGB = "220,138,44";
@@ -451,14 +451,14 @@ function Field({ label, children, className = "" }) {
 
 // Kartu filter — komponen bersama dengan warna hijau pekat Kas Rumah.
 function FilterTile(props) {
-  return <Tile activeBg={COLORS.primary} inkSoft={COLORS.inkSoft} valueFont={KAS_FONT} shadowRgb="18,48,30" {...props} />;
+  return <Tile activeBg={COLORS.primary} inkSoft={COLORS.inkSoft} valueFont={KAS_FONT} shadowRgb="43,42,37" {...props} />;
 }
 
 function SearchBox({ value, onChange, placeholder }) {
   return (
     <div
       className="flex items-center gap-2.5"
-      style={{ background: COLORS.card, borderRadius: 999, padding: "12px 18px", boxShadow: "0 2px 10px rgba(18,48,30,0.05)" }}
+      style={{ background: COLORS.card, borderRadius: 999, padding: "12px 18px", boxShadow: "0 2px 10px rgba(43,42,37,0.05)" }}
     >
       <Search size={18} color={COLORS.inkSoft} />
       <input
@@ -489,7 +489,7 @@ function TopBar({ title, onBack, rightSlot, onOpenMenu, onSwitchApp, notifSlot }
         >
           <ArrowLeft size={17} color={COLORS.ink} />
         </button>
-        <h1 className="truncate" style={{ fontFamily: KAS_FONT, fontWeight: 700, fontSize: 26, color: COLORS.primary }}>
+        <h1 className="truncate" style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 26, color: COLORS.primary }}>
           {title}
         </h1>
       </div>
@@ -1051,7 +1051,6 @@ export default function KasRumahApp({
     <div className="h-full" style={{ color: COLORS.ink, fontFamily: KAS_FONT }}>
       <SharedStyles />
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap');
       `}</style>
       <Backdrop color={COLORS.bg} />
 
@@ -1144,7 +1143,7 @@ export default function KasRumahApp({
         showAdd={view !== "analysis"}
         color={COLORS.primary}
         accent={COLORS.accent}
-        shadowRgb="18,48,30"
+        shadowRgb="43,42,37"
       />
 
       {/* Setiap jendela dibungkus AnimatePresence supaya animasi keluarnya
@@ -1395,7 +1394,7 @@ function KasHero({ layoutId, fadeIn, notifSlot, onBackToPicker, onOpenMenu }) {
           <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>
             {todayLabel}
           </div>
-          <h1 style={{ fontFamily: KAS_FONT, fontWeight: 700, fontSize: 24, lineHeight: 1.15, color: "#FFFFFF" }}>Kas Rumah</h1>
+          <h1 style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 24, lineHeight: 1.15, color: "#FFFFFF" }}>Kas Rumah</h1>
         </div>
         {(onBackToPicker || onOpenMenu) && (
           <div className="flex items-center shrink-0" style={{ gap: 6 }}>
@@ -1435,14 +1434,14 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
             borderRadius: 26,
             padding: "20px 22px",
             marginTop: 14,
-            border: `1px solid rgba(18,48,30,0.08)`,
+            border: `1px solid rgba(43,42,37,0.08)`,
             boxShadow: "0 10px 24px -18px rgba(16,40,26,0.4)",
           }}
         >
           <div className="flex items-center justify-between gap-2">
             <span
-              className="uppercase"
-              style={{ fontSize: 12.5, fontWeight: 500, color: "#5C6B60", letterSpacing: "0.04em" }}
+              className=""
+              style={{ fontSize: 12.5, fontWeight: 500, color: "#5C6B60" }}
             >
               Saldo semua dompet
             </span>
@@ -1456,7 +1455,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
             )}
           </div>
 
-          <div style={{ fontSize: 33, fontWeight: 700, color: COLORS.ink, marginTop: 8, letterSpacing: "-0.02em" }}>
+          <div style={{ fontSize: 33, fontWeight: 600, color: COLORS.ink, marginTop: 8, letterSpacing: "-0.02em" }}>
             <RollingNumber value={fmtRupiah(totals.balance)} />
           </div>
           {totals.hasEquity && (
@@ -1496,7 +1495,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
               <div className="flex items-center gap-1.5" style={{ fontSize: 12, fontWeight: 600, color: COLORS.primaryLight }}>
                 <ArrowDownLeft size={14} /> Masuk
               </div>
-              <div className="truncate" style={{ fontSize: 15.5, fontWeight: 700, color: COLORS.ink, marginTop: 5 }}>
+              <div className="truncate" style={{ fontSize: 15.5, fontWeight: 600, color: COLORS.ink, marginTop: 5 }}>
                 <RollingNumber value={fmtRupiah(totals.income)} />
               </div>
             </div>
@@ -1504,7 +1503,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
               <div className="flex items-center gap-1.5" style={{ fontSize: 12, fontWeight: 600, color: COLORS.accentDeep }}>
                 <ArrowUpRight size={14} /> Keluar
               </div>
-              <div className="truncate" style={{ fontSize: 15.5, fontWeight: 700, color: COLORS.ink, marginTop: 5 }}>
+              <div className="truncate" style={{ fontSize: 15.5, fontWeight: 600, color: COLORS.ink, marginTop: 5 }}>
                 <RollingNumber value={fmtRupiah(totals.expense)} />
               </div>
             </div>
@@ -1516,7 +1515,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
                   bergeser halus saat angkanya berubah. */}
               <div className="flex" style={{ marginTop: 16, height: 8, borderRadius: 99, background: COLORS.track, overflow: "hidden" }}>
                 <motion.span
-                  style={{ background: `linear-gradient(90deg, ${COLORS.primaryLight}, ${COLORS.mint})` }}
+                  style={{ background: COLORS.primaryLight }}
                   initial={{ width: "0%" }}
                   animate={{ width: `${Math.max(0, Math.min(100, ((totals.income - totals.expense) / totals.income) * 100))}%` }}
                   transition={{ ...SPRING.page, delay: 0.25 }}
@@ -1549,7 +1548,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
           <button
             onClick={onSeeWallets}
             className="flex-1 text-left"
-            style={{ padding: 16, borderRadius: 22, background: COLORS.card, border: `1px solid rgba(18,48,30,0.08)` }}
+            style={{ padding: 16, borderRadius: 22, background: COLORS.card, border: `1px solid rgba(43,42,37,0.08)` }}
           >
             <Wallet size={19} color={COLORS.accent} />
             <div style={{ fontSize: 13, fontWeight: 600, color: COLORS.ink, marginTop: 8 }}>Aset</div>
@@ -1560,7 +1559,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
         <Rise delay={0.22}>
         {/* Transaksi terbaru */}
         <div className="flex items-center justify-between" style={{ marginTop: 22 }}>
-          <span style={{ fontSize: 17, fontWeight: 700, color: COLORS.ink }}>Transaksi terbaru</span>
+          <span style={{ fontSize: 17, fontWeight: 600, color: COLORS.ink }}>Transaksi terbaru</span>
           <button onClick={onSeeAll} className="flex items-center gap-1" style={{ fontSize: 12, fontWeight: 600, color: COLORS.primaryLight }}>
             Lihat semua <ChevronRight size={13} />
           </button>
@@ -1602,7 +1601,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
             </span>
           </div>
           <div style={{ fontSize: 12.5, color: COLORS.muted, marginTop: 10 }}>Total aset</div>
-          <div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>
+          <div style={{ fontSize: 22, fontWeight: 600, lineHeight: 1.2 }}>
             <RollingNumber value={fmtRupiah(assets.total)} />
           </div>
           <div style={{ marginTop: 10 }}>
@@ -1633,7 +1632,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
 }
 
 // --- Halaman transaksi --------------------------------------------------
-const TX_CARD_SHADOW = "0 1px 2px rgba(18,48,30,0.04), 0 6px 18px rgba(18,48,30,0.05)";
+const TX_CARD_SHADOW = "0 1px 2px rgba(43,42,37,0.04), 0 6px 18px rgba(43,42,37,0.05)";
 
 // Tampilan satu transaksi (dipakai daftar, beranda, dan detail).
 function txVisual(tx, catById, walById, withDay = false) {
@@ -1749,7 +1748,7 @@ function TransactionsPage({ transactions, catById, walById, search, setSearch, f
           <FilterTile group="kas-tx" label="Transfer" value={counts.transfer} color={COLORS.muted} active={filter === "transfer"} onClick={() => setFilter("transfer")} />
         </div>
 
-        <SearchBox value={search} onChange={setSearch} placeholder="Cari transaksi..." />
+        <SearchBox value={search} onChange={setSearch} placeholder="Cari transaksi" />
       </div>
 
       <motion.div layoutScroll className="flex-1 overflow-y-auto" style={{ overscrollBehaviorY: "contain", WebkitOverflowScrolling: "touch" }}>
@@ -1765,8 +1764,8 @@ function TransactionsPage({ transactions, catById, walById, search, setSearch, f
             <CollapseList spacing={16}>
               {groups.map((g) => (
                 <section key={g.label} className="flex flex-col" style={{ gap: 8 }}>
-                  <div className="flex items-center justify-between" style={{ padding: "0 4px", fontSize: 12, fontWeight: 700, letterSpacing: "0.06em" }}>
-                    <span className="uppercase" style={{ color: COLORS.safe }}>
+                  <div className="flex items-center justify-between" style={{ padding: "0 4px", fontSize: 12, fontWeight: 600 }}>
+                    <span className="" style={{ color: COLORS.safe }}>
                       {g.label}
                     </span>
                     <span style={{ color: g.total >= 0 ? COLORS.safe : COLORS.expenseText }}>
@@ -1808,7 +1807,7 @@ function TransactionRow({ tx, catById, walById, first, highlighted, withDay, onO
             {v.meta}
           </span>
         </span>
-        <span className="shrink-0" style={{ fontSize: 14.5, fontWeight: 700, color: v.amountColor }}>
+        <span className="shrink-0" style={{ fontSize: 14.5, fontWeight: 600, color: v.amountColor }}>
           {v.sign}
           {fmtShortRupiah(tx.amount)}
         </span>
@@ -1837,7 +1836,7 @@ function TxDetailSheet({ tx, catById, walById, onClose, onEdit, onDuplicate, onD
             <div className="truncate" style={{ fontSize: 16, fontWeight: 600 }}>
               {v.title}
             </div>
-            <div style={{ fontSize: 24, fontWeight: 700, color: v.amountColor, lineHeight: 1.2 }}>
+            <div style={{ fontSize: 24, fontWeight: 600, color: v.amountColor, lineHeight: 1.2 }}>
               {v.sign}
               {fmtRupiah(tx.amount)}
             </div>
@@ -1878,7 +1877,7 @@ function TxDetailSheet({ tx, catById, walById, onClose, onEdit, onDuplicate, onD
 
         {v.hasSplit && (
           <div>
-            <div style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: COLORS.muted, marginBottom: 8 }}>RINCIAN SPLIT</div>
+            <div style={{ fontSize: 12, fontWeight: 600, color: COLORS.muted, marginBottom: 8 }}>Rincian split</div>
             <div className="flex flex-col" style={{ gap: 6 }}>
               {tx.splits.map((s, i) => {
                 const c = catById[s.categoryId];
@@ -2069,7 +2068,7 @@ function AssetsPage({
         <TopBar title="Aset" onBack={onBack} onOpenMenu={onOpenMenu} onSwitchApp={onSwitchApp} notifSlot={notifSlot} />
         <div style={{ background: COLORS.primary, borderRadius: 20, padding: "14px 16px" }}>
           <div style={{ fontSize: 12, color: "rgba(255,255,255,0.75)" }}>Total aset</div>
-          <div style={{ fontFamily: KAS_FONT, fontWeight: 700, fontSize: 25, color: "#fff", lineHeight: 1.2 }}>
+          <div style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 25, color: "#fff", lineHeight: 1.2 }}>
             <RollingNumber value={fmtRupiah(snap.total)} />
           </div>
           <div style={{ marginTop: 10 }}>
@@ -2095,7 +2094,7 @@ function AssetsPage({
         <div className="max-w-2xl mx-auto px-4 pb-32">
           {/* ---- Emas ---- */}
           <div className="flex items-center justify-between" style={{ padding: "6px 4px 8px" }}>
-            <span style={{ fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: ASSET_COLORS.emas }}>
+            <span style={{ fontSize: 12, fontWeight: 600, color: ASSET_COLORS.emas }}>
               EMAS{snap.grams > 0 ? ` · ${fmtGram(snap.grams)} GR` : ""}
             </span>
             {gold.length > 0 && (
@@ -2172,7 +2171,7 @@ function AssetsPage({
                         </span>
                       </span>
                       <span className="text-right shrink-0">
-                        <span className="block" style={{ fontSize: 14, fontWeight: 700 }}>
+                        <span className="block" style={{ fontSize: 14, fontWeight: 600 }}>
                           {r.price ? fmtRupiah(r.price) : "–"}
                         </span>
                         {r.change !== null && r.change !== 0 && (
@@ -2210,7 +2209,7 @@ function AssetsPage({
               {owners.map((o) => (
                 <div key={o.owner} style={{ background: COLORS.card, borderRadius: 20, boxShadow: TX_CARD_SHADOW }}>
                   <div className="flex items-center" style={{ gap: 10, padding: "12px 14px 6px" }}>
-                    <span className="flex items-center justify-center shrink-0" style={{ width: 34, height: 34, borderRadius: 999, background: "#F6EBD7", color: ASSET_COLORS.emas, fontWeight: 700, fontSize: 14 }}>
+                    <span className="flex items-center justify-center shrink-0" style={{ width: 34, height: 34, borderRadius: 999, background: "#F6EBD7", color: ASSET_COLORS.emas, fontWeight: 600, fontSize: 14 }}>
                       {(o.owner || "?").charAt(0).toUpperCase()}
                     </span>
                     <span className="flex-1 min-w-0">
@@ -2221,7 +2220,7 @@ function AssetsPage({
                         {fmtGram(o.grams)} gram
                       </span>
                     </span>
-                    <span style={{ fontSize: 15, fontWeight: 700 }}>{fmtRupiah(o.value)}</span>
+                    <span style={{ fontSize: 15, fontWeight: 600 }}>{fmtRupiah(o.value)}</span>
                   </div>
                   {o.items.map((h) => {
                     const p = holdingPerGram(h, goldIndex, today, goldBasis);
@@ -2274,7 +2273,7 @@ function AssetsPage({
           )}
 
           {/* ---- Dompet ---- */}
-          <div style={{ padding: "18px 4px 8px", fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: COLORS.safe }}>DOMPET · {wallets.length}</div>
+          <div style={{ padding: "18px 4px 8px", fontSize: 12, fontWeight: 600, color: COLORS.safe }}>Dompet · {wallets.length}</div>
           {wallets.length === 0 ? (
             <div className="py-14 text-center rounded-2xl" style={{ background: COLORS.card, border: `1px dashed ${COLORS.border}` }}>
               <Wallet size={28} color={COLORS.inkSoft} style={{ margin: "0 auto 8px" }} />
@@ -2306,7 +2305,7 @@ function AssetsPage({
                             </span>
                           )}
                         </div>
-                        <div className="font-bold mt-0.5" style={{ fontSize: 16, color: bal < 0 ? COLORS.out : COLORS.primary }}>
+                        <div className="font-semibold mt-0.5" style={{ fontSize: 16, color: bal < 0 ? COLORS.out : COLORS.primary }}>
                           <RollingNumber value={fmtRupiah(bal)} />
                         </div>
                       </div>
@@ -2370,7 +2369,7 @@ function AssetChooserSheet({ onClose, onWallet, onGold }) {
   );
   return (
     <Overlay onClose={onClose}>
-      <div style={{ fontFamily: KAS_FONT, fontWeight: 700, fontSize: 19, marginBottom: 14 }}>Tambah aset</div>
+      <div style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 19, marginBottom: 14 }}>Tambah aset</div>
       <div className="flex flex-col" style={{ gap: 10 }}>
         {opt(Wallet, ASSET_COLORS.kas, "Dompet / rekening / saham", "Tunai, bank, e-wallet, kartu, atau akun saham", onWallet)}
         {opt(Gem, ASSET_COLORS.emas, "Emas", "Dalam gram, nilainya ikut harga emas harian", onGold)}
@@ -2421,7 +2420,7 @@ function GoldSheet({ mode, holding, ownerOptions, goldIndex, goldBasis, saving, 
     <Overlay onClose={onClose}>
       <div className="flex flex-col" style={{ gap: 16 }}>
         <div className="flex items-center justify-between" style={{ gap: 10 }}>
-          <div style={{ fontFamily: KAS_FONT, fontWeight: 700, fontSize: 20 }}>{mode === "edit" ? "Edit emas" : "Tambah emas"}</div>
+          <div style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 20 }}>{mode === "edit" ? "Edit emas" : "Tambah emas"}</div>
           <button
             type="button"
             aria-label="Tutup"
@@ -2520,7 +2519,7 @@ function GoldSheet({ mode, holding, ownerOptions, goldIndex, goldBasis, saving, 
               ? "Isi harga per gram untuk melihat nilainya."
               : "Harga merek ini akan diambil otomatis setelah disimpan."}
           </span>
-          <span className="shrink-0" style={{ fontSize: 15, fontWeight: 700 }}>
+          <span className="shrink-0" style={{ fontSize: 15, fontWeight: 600 }}>
             {p && Number.isFinite(g) && g > 0 ? fmtShortRupiah(g * p.perGram) : ""}
           </span>
         </div>
@@ -3204,7 +3203,7 @@ function AnalysisPage({ transactions, wallets, gold, goldIndex, goldBasis, catBy
           {/* 1. Total aset */}
           <Card>
             <div style={{ fontSize: 12.5, color: COLORS.muted }}>Total aset sekarang</div>
-            <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: "-0.02em", lineHeight: 1.2 }}>{fmtRupiah(wealthNow)}</div>
+            <div style={{ fontSize: 28, fontWeight: 600, letterSpacing: "-0.02em", lineHeight: 1.2 }}>{fmtRupiah(wealthNow)}</div>
             {nPts > 1 && (
               <Delta
                 value={wealthNow - wealthStart}
@@ -3239,7 +3238,7 @@ function AnalysisPage({ transactions, wallets, gold, goldIndex, goldBasis, catBy
               ].map((s) => (
                 <div key={s.label} className="min-w-0" style={{ background: s.bg, borderRadius: 14, padding: "10px 10px" }}>
                   <div style={{ fontSize: 11.5, fontWeight: 600, color: s.color }}>{s.label}</div>
-                  <div className="truncate" style={{ fontSize: 14, fontWeight: 700 }}>
+                  <div className="truncate" style={{ fontSize: 14, fontWeight: 600 }}>
                     {fmtCompactRp(s.value)}
                   </div>
                 </div>
@@ -3401,11 +3400,11 @@ function AnalysisPage({ transactions, wallets, gold, goldIndex, goldBasis, catBy
             <Card icon={Gem} iconColor={ASSET_COLORS.emas} title="Emas" right={<span style={{ fontSize: 12, color: COLORS.muted }}>{goldBasis === "buyback" ? "harga buyback" : "harga jual"}</span>}>
               <div className="flex items-end justify-between" style={{ gap: 10 }}>
                 <div className="min-w-0">
-                  <div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>{fmtRupiah(goldInfo.valueNow)}</div>
+                  <div style={{ fontSize: 22, fontWeight: 600, lineHeight: 1.2 }}>{fmtRupiah(goldInfo.valueNow)}</div>
                   <Delta value={goldInfo.priceGain} percent={goldInfo.refValue > 0 ? (goldInfo.priceGain / goldInfo.refValue) * 100 : null} suffix="dari perubahan harga" />
                 </div>
                 <div className="text-right shrink-0">
-                  <div style={{ fontSize: 18, fontWeight: 700 }}>{fmtGram(goldInfo.grams)} gr</div>
+                  <div style={{ fontSize: 18, fontWeight: 600 }}>{fmtGram(goldInfo.grams)} gr</div>
                   <div style={{ fontSize: 11.5, color: COLORS.muted }}>total</div>
                 </div>
               </div>
@@ -3424,7 +3423,7 @@ function AnalysisPage({ transactions, wallets, gold, goldIndex, goldBasis, catBy
                 <div className="flex items-center justify-between" style={{ gap: 8, marginTop: 10, background: "#FAF3E6", borderRadius: 14, padding: "10px 12px" }}>
                   <span style={{ fontSize: 12.5, color: COLORS.muted }}>Harga {BRAND_BY_KEY[goldInfo.mainBrand]?.label} / gram</span>
                   <span className="text-right">
-                    <span style={{ fontSize: 13.5, fontWeight: 700 }}>{fmtRupiah(goldInfo.pNow.perGram)}</span>
+                    <span style={{ fontSize: 13.5, fontWeight: 600 }}>{fmtRupiah(goldInfo.pNow.perGram)}</span>
                     {goldInfo.pStart && goldInfo.pStart.perGram !== goldInfo.pNow.perGram && (
                       <span style={{ display: "block", fontSize: 11.5, fontWeight: 600, color: goldInfo.pNow.perGram >= goldInfo.pStart.perGram ? COLORS.safe : COLORS.expenseText }}>
                         {fmtPct(pct(goldInfo.pNow.perGram, goldInfo.pStart.perGram))} dari {fmtShortRupiah(goldInfo.pStart.perGram)}
@@ -3483,7 +3482,7 @@ function AnalysisPage({ transactions, wallets, gold, goldIndex, goldBasis, catBy
           {/* 5. Saham */}
           {hasSaham && (
             <Card icon={TrendingUp} iconColor={ASSET_COLORS.saham} title="Saham">
-              <div style={{ fontSize: 22, fontWeight: 700, lineHeight: 1.2 }}>{fmtRupiah(sahamNow)}</div>
+              <div style={{ fontSize: 22, fontWeight: 600, lineHeight: 1.2 }}>{fmtRupiah(sahamNow)}</div>
               <Delta value={sahamGain} percent={sahamNow - sahamGain > 0 ? (sahamGain / (sahamNow - sahamGain)) * 100 : null} suffix="naik-turun nilai" />
               <div style={{ marginTop: 12, marginLeft: -4 }}>
                 <AreaChart
@@ -3746,7 +3745,7 @@ function TransactionModal({ mode, tx, initialType, initialWalletId, categories, 
                 border: "none",
                 outline: "none",
                 background: "transparent",
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: "-0.02em",
                 color: COLORS.ink,
                 textAlign: "left",
@@ -4020,7 +4019,7 @@ function BalanceAdjustSheet({ wallets, transactions, initialWalletId, categories
       <div className="flex flex-col" style={{ gap: 16 }}>
         <div className="flex items-center justify-between" style={{ gap: 10 }}>
           <div className="min-w-0">
-            <div style={{ fontFamily: KAS_FONT, fontWeight: 700, fontSize: 20, lineHeight: 1.2 }}>{invest ? "Update nilai saham" : "Sesuaikan saldo"}</div>
+            <div style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 20, lineHeight: 1.2 }}>{invest ? "Update nilai saham" : "Sesuaikan saldo"}</div>
             <div style={{ fontSize: 12.5, color: COLORS.muted, marginTop: 2 }}>
               {invest ? "Isi total equity saham sekarang." : "Isi uang yang benar-benar ada sekarang."}
             </div>
@@ -4061,7 +4060,7 @@ function BalanceAdjustSheet({ wallets, transactions, initialWalletId, categories
           <span style={{ fontSize: 13, color: COLORS.muted }}>
             {invest ? "Nilai" : "Saldo"} {wallet ? wallet.name : ""} di aplikasi
           </span>
-          <span style={{ fontSize: 15, fontWeight: 700 }}>
+          <span style={{ fontSize: 15, fontWeight: 600 }}>
             <RollingNumber value={fmtRupiah(current)} />
           </span>
         </div>
@@ -4088,7 +4087,7 @@ function BalanceAdjustSheet({ wallets, transactions, initialWalletId, categories
                 border: "none",
                 outline: "none",
                 background: "transparent",
-                fontWeight: 700,
+                fontWeight: 600,
                 letterSpacing: "-0.02em",
                 color: COLORS.ink,
                 padding: 0,
@@ -4118,7 +4117,7 @@ function BalanceAdjustSheet({ wallets, transactions, initialWalletId, categories
                   ? "Selisihnya dicatat sebagai pemasukan."
                   : "Saldo sudah cocok — tidak ada yang perlu dicatat."}
               </span>
-              <motion.span initial={false} animate={{ color: diffColor }} transition={{ duration: DUR.fast }} className="shrink-0" style={{ fontSize: 16, fontWeight: 700 }}>
+              <motion.span initial={false} animate={{ color: diffColor }} transition={{ duration: DUR.fast }} className="shrink-0" style={{ fontSize: 16, fontWeight: 600 }}>
                 <RollingNumber value={`${diff > 0 ? "+" : diff < 0 ? "−" : ""}${fmtRupiah(Math.abs(diff))}`} />
               </motion.span>
             </motion.div>
@@ -4421,12 +4420,10 @@ function ReceiptScanModal({ categories, wallets, transactions, toBuy, aliases, s
 
       {step === "loading" && (
         <div className="py-8 text-center">
-          {/* Denyut halus selama struk dibaca. */}
+          {/* Ikon tetap diam selama struk dibaca. */}
           <motion.div
             className="rounded-full mx-auto mb-3 flex items-center justify-center"
             style={{ width: 52, height: 52, background: COLORS.iconAgendaBg }}
-            animate={{ scale: [1, 1.08, 1], opacity: [1, 0.8, 1] }}
-            transition={{ duration: 1.4, ease: "easeInOut", repeat: Infinity }}
           >
             <ScanLine size={22} color={COLORS.iconAgendaFg} />
           </motion.div>
@@ -4629,7 +4626,7 @@ function ReceiptScanModal({ categories, wallets, transactions, toBuy, aliases, s
                   inputMode="numeric"
                   value={parsed.total}
                   onChange={(e) => setParsed((p) => ({ ...p, total: Number(e.target.value.replace(/[^\d]/g, "")) || 0 }))}
-                  className="py-1.5 bg-transparent text-sm font-bold text-right"
+                  className="py-1.5 bg-transparent text-sm font-semibold text-right"
                   style={{ width: 96, color: COLORS.ink, outline: "none", border: "none" }}
                 />
               </div>
@@ -4757,7 +4754,7 @@ function TransferModal({ tx, wallets, saving, onClose, onSubmit }) {
             value={amount}
             onChange={(e) => setAmount(e.target.value.replace(/[^\d]/g, ""))}
             placeholder="0"
-            className="flex-1 py-2.5 bg-transparent font-bold"
+            className="flex-1 py-2.5 bg-transparent font-semibold"
             style={{ color: COLORS.ink, fontSize: 18, outline: "none", border: "none" }}
           />
         </div>
@@ -5165,7 +5162,7 @@ function KasLogPanel({ log, onClose }) {
         <StaggerItem className="flex items-center justify-between" style={{ marginBottom: 16 }}>
           <div className="flex items-center" style={{ gap: 8 }}>
             <Clock3 size={18} color={COLORS.primary} />
-            <div style={{ fontFamily: KAS_FONT, fontWeight: 700, fontSize: 19 }}>Riwayat Perubahan</div>
+            <div style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 19 }}>Riwayat Perubahan</div>
           </div>
           <button
             type="button"
@@ -5186,7 +5183,7 @@ function KasLogPanel({ log, onClose }) {
         ) : (
           groups.map((g) => (
             <StaggerItem key={g.label} style={{ marginBottom: 16 }}>
-              <div className="uppercase" style={{ padding: "0 4px 8px", fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: COLORS.safe }}>
+              <div className="" style={{ padding: "0 4px 8px", fontSize: 12, fontWeight: 600, color: COLORS.safe }}>
                 {g.label}
               </div>
               <div style={{ background: COLORS.card, borderRadius: 20, boxShadow: TX_CARD_SHADOW }}>

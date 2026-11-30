@@ -19,7 +19,7 @@ export function FilterTile({
   activeBg,
   inkSoft = "#6B685F",
   valueFont = "'Baloo 2', cursive",
-  shadowRgb = "38,49,77",
+  shadowRgb = "43,42,37",
 }) {
   return (
     <button
@@ -46,7 +46,7 @@ export function FilterTile({
         initial={false}
         animate={{ color: active ? "#FFFFFF" : color }}
         transition={{ duration: DUR.fast }}
-        style={{ fontFamily: valueFont, fontWeight: 700, fontSize: 24, lineHeight: "26px" }}
+        style={{ fontFamily: valueFont, fontWeight: 600, fontSize: 24, lineHeight: "26px" }}
       >
         <RollingNumber value={value} />
       </motion.div>

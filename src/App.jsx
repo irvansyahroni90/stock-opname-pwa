@@ -99,7 +99,7 @@ const COLORS = {
   inkSoft: "#6B685F",
   primary: "#1F3D2B",
   primaryLight: "#427054",
-  accent: "#E08A3C",
+  accent: "#B35F1E",
   safe: "#2F7A4E",
   safeBg: "#E4EFE2",
   low: "#E08A3C",
@@ -132,7 +132,7 @@ const AG = {
   card: "#FFFFFF",
   primary: "#17403D",
   primaryDeep: "#0F2F2D",
-  accent: "#E0912E",
+  accent: "#B35F1E",
   accentBg: "#FBEBD6",
   ink: "#1A2B2A",
   inkSoft: "#8A908C",
@@ -625,7 +625,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
               <h1
                 style={{
                   fontFamily: "'Baloo 2', cursive",
-                  fontWeight: 700,
+                  fontWeight: 600,
                   fontSize: 38,
                   lineHeight: 1.05,
                   color: COLORS.primary,
@@ -724,7 +724,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
                   <span className="relative block">
                     <span
                       className="block"
-                      style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize: 24, lineHeight: 1.15, color: c.titleColor }}
+                      style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 24, lineHeight: 1.15, color: c.titleColor }}
                     >
                       {c.title}
                     </span>
@@ -793,7 +793,7 @@ function LoginScreen({ onLogin }) {
             className="mb-3"
             style={{ width: 96, height: "auto" }}
           />
-          <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize: 22, lineHeight: 1.15, textAlign: "center" }}>
+          <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 22, lineHeight: 1.15, textAlign: "center" }}>
             <span style={{ color: COLORS.primary }}>Frinirvan</span>{" "}
             <span style={{ color: COLORS.inkSoft, fontWeight: 500 }}>Tracker</span>
           </div>
@@ -2078,7 +2078,7 @@ export default function App() {
                           <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>
                             {todayLabel}
                           </div>
-                          <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize: 26, lineHeight: 1.1, color: "#FFFFFF" }}>Stok Rumah</h1>
+                          <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: "#FFFFFF" }}>Stok Rumah</h1>
                         </div>
                         <div className="flex items-center shrink-0" style={{ gap: 6 }}>
                           {view === "dashboard" ? notifBellOnDark : null}
@@ -2156,7 +2156,7 @@ export default function App() {
                           <ScanLine size={19} />
                         </span>
                         <span className="min-w-0">
-                          <span className="block" style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.2 }}>Scan label</span>
+                          <span className="block" style={{ fontSize: 14.5, fontWeight: 600, lineHeight: 1.2 }}>Scan label</span>
                           <span className="block truncate" style={{ fontSize: 11.5, opacity: 0.72 }}>Banyak sekaligus</span>
                         </span>
                       </motion.button>
@@ -2166,11 +2166,11 @@ export default function App() {
                         transition={SPRING.press}
                         onClick={() => setLabelSheet({ ids: null })}
                         className="flex items-center text-left"
-                        style={{ height: 60, padding: "0 14px", gap: 10, borderRadius: 20, border: "none", background: COLORS.card, color: COLORS.navy, boxShadow: "0 2px 10px rgba(38,49,77,0.05)" }}
+                        style={{ height: 60, padding: "0 14px", gap: 10, borderRadius: 20, border: "none", background: COLORS.card, color: COLORS.navy, boxShadow: "0 2px 10px rgba(43,42,37,0.05)" }}
                       >
                         <QrCode size={20} className="shrink-0" />
                         <span className="min-w-0">
-                          <span className="block" style={{ fontSize: 14.5, fontWeight: 700, lineHeight: 1.2 }}>Label QR</span>
+                          <span className="block" style={{ fontSize: 14.5, fontWeight: 600, lineHeight: 1.2 }}>Label QR</span>
                           <span className="block truncate" style={{ fontSize: 11.5, color: COLORS.inkSoft }}>Cetak</span>
                         </span>
                       </motion.button>
@@ -2221,7 +2221,7 @@ export default function App() {
                               ? `${toBuyPreview.total} barang dalam daftar`
                               : toBuyCounts.total === 0
                               ? "Belum ada yang perlu dibeli"
-                              : "Semua sudah dibeli 🎉"
+                              : "Semua sudah dibeli"
                           }
                           badge={toBuyPreview.total}
                           badgeColor={COLORS.low}
@@ -2303,7 +2303,7 @@ export default function App() {
               }
               color={COLORS.navy}
               accent={COLORS.accent}
-              shadowRgb="38,49,77"
+              shadowRgb="43,42,37"
             />
           </Screen>
         )}
@@ -2771,11 +2771,10 @@ function NotifBell({ count, activity, open, onOpen, onClose, onSelect, onDark })
                   {groups.map((g, gi) => (
                     <div key={g.label}>
                       <div
-                        className="px-4 uppercase"
+                        className="px-4"
                         style={{
                           fontSize: 10,
-                          letterSpacing: 0.6,
-                          fontWeight: 700,
+                                  fontWeight: 600,
                           color: COLORS.primaryLight,
                           paddingTop: gi === 0 ? 2 : 14,
                           paddingBottom: 6,
@@ -2909,7 +2908,7 @@ function TopBar({ title, subtitle, icon: Icon, iconBg, iconFg, onBack, rightSlot
           </div>
         )}
         <div className="min-w-0">
-          <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize: onBack ? 26 : 30, lineHeight: 1.15 }}>{title}</h1>
+          <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: onBack ? 26 : 30, lineHeight: 1.15 }}>{title}</h1>
           {subtitle && (
             <div className="text-sm mt-0.5" style={{ color: COLORS.inkSoft }}>
               {subtitle}
@@ -2973,7 +2972,7 @@ function SectionCard({ icon: Icon, iconBg, iconFg, title, subtitle, badge, badge
           <Icon size={24} color={iconFg} />
         </div>
         <div className="flex-1 min-w-0">
-          <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize: 18, color: COLORS.primary, lineHeight: 1.2 }}>
+          <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 18, color: COLORS.primary, lineHeight: 1.2 }}>
             {title}
           </div>
           <div style={{ fontSize: 12.5, color: iconFg, marginTop: 1 }}>{subtitle}</div>
@@ -3063,7 +3062,7 @@ function HomeStat({ icon: Icon, value, label, bg, fg, textColor, onClick }) {
       <span
         style={{
           fontFamily: "'Baloo 2', cursive",
-          fontWeight: 700,
+          fontWeight: 600,
           fontSize: 20,
           color: textColor,
           lineHeight: "24px",
@@ -3081,13 +3080,13 @@ function HomeStat({ icon: Icon, value, label, bg, fg, textColor, onClick }) {
 
 // Kartu filter Stok & Akan Dibeli — komponen bersama dengan warna navy.
 function FilterTile(props) {
-  return <Tile activeBg={COLORS.navy} inkSoft={COLORS.inkSoft} shadowRgb="38,49,77" {...props} />;
+  return <Tile activeBg={COLORS.navy} inkSoft={COLORS.inkSoft} shadowRgb="43,42,37" {...props} />;
 }
 
 /* ---------------- Stock page ---------------- */
 
 // Warna teks status yang lebih pekat supaya tetap terbaca di atas putih.
-const STATUS_TEXT = { safe: "#2F7A4E", low: "#B0621F", out: "#B83A2E" };
+const STATUS_TEXT = { safe: "#2A6E45", low: "#9E5219", out: "#B83A2E" };
 const CARD_SHADOW = "0 1px 2px rgba(43,42,37,0.04), 0 6px 18px rgba(43,42,37,0.05)";
 const LEVEL_ORDER = ["habis", "sedikit", "setengah", "banyak"];
 
@@ -3113,7 +3112,7 @@ function LetterAvatar({ name, status, size = 42, radius = 14, fontSize = 19 }) {
       initial={false}
       animate={{ backgroundColor: meta.bg, color: STATUS_TEXT[status] }}
       transition={{ duration: DUR.fast, ease: EASE.standard }}
-      style={{ width: size, height: size, borderRadius: radius, fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize }}
+      style={{ width: size, height: size, borderRadius: radius, fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize }}
     >
       {(name || "?").trim().charAt(0).toUpperCase() || "?"}
     </motion.div>
@@ -3243,12 +3242,12 @@ function StockPage({ items, search, setSearch, filter, setFilter, onBack, onOpen
         </div>
 
         <div className="flex items-center" style={{ gap: 8 }}>
-          <div className="flex-1 min-w-0 flex items-center gap-2.5" style={{ background: COLORS.card, borderRadius: 999, padding: "0 18px", height: 46, boxShadow: "0 2px 10px rgba(38,49,77,0.05)" }}>
+          <div className="flex-1 min-w-0 flex items-center gap-2.5" style={{ background: COLORS.card, borderRadius: 999, padding: "0 18px", height: 46, boxShadow: "0 2px 10px rgba(43,42,37,0.05)" }}>
             <Search size={18} color={COLORS.inkSoft} />
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Cari item stok..."
+              placeholder="Cari item stok"
               aria-label="Cari item stok"
               className="flex-1 min-w-0 bg-transparent"
               style={{ color: COLORS.ink, outline: "none", border: "none" }}
@@ -3261,7 +3260,7 @@ function StockPage({ items, search, setSearch, filter, setFilter, onBack, onOpen
               aria-label="Scan label QR"
               title="Scan label QR"
               className="shrink-0 flex items-center justify-center"
-              style={{ width: 46, height: 46, borderRadius: 999, border: "none", background: COLORS.navy, color: "#FFFFFF", boxShadow: "0 4px 14px rgba(38,49,77,0.22)" }}
+              style={{ width: 46, height: 46, borderRadius: 999, border: "none", background: COLORS.navy, color: "#FFFFFF", boxShadow: "0 4px 14px rgba(43,42,37,0.22)" }}
             >
               <ScanLine size={19} />
             </button>
@@ -3381,7 +3380,7 @@ function ItemCard({ item, pendingDraft, blocked, onAdjust, onLevelChange, onConf
             </button>
             <div className="text-center" style={{ minWidth: 48, padding: "0 2px" }}>
               <motion.span
-                style={{ display: "inline-block", fontWeight: 700, fontSize: 17 }}
+                style={{ display: "inline-block", fontWeight: 600, fontSize: 17 }}
                 initial={false}
                 animate={{ color: isPending ? STATUS_TEXT.low : COLORS.ink }}
                 transition={{ duration: DUR.fast }}
@@ -3506,7 +3505,7 @@ function ScanRow({ item, value, onChange }) {
                   animate={{ opacity: 1, x: 0, transition: { duration: DUR.fast, ease: EASE.out } }}
                   exit={{ opacity: 0, transition: { duration: DUR.micro } }}
                   className="shrink-0"
-                  style={{ fontWeight: 700, color: up ? STATUS_TEXT.safe : STATUS_TEXT.out }}
+                  style={{ fontWeight: 600, color: up ? STATUS_TEXT.safe : STATUS_TEXT.out }}
                 >
                   → {nextText}
                 </motion.span>
@@ -3604,7 +3603,7 @@ function ScanResultSheet({ codes, items, resolve, drafts, setDrafts, onBack, onS
           onSave(changes);
         }}
         className="flex-1 flex items-center justify-center"
-        style={{ height: 50, borderRadius: 14, border: "none", background: changes.length ? COLORS.navy : COLORS.soft, color: changes.length ? "#FFFFFF" : COLORS.inkSoft, fontSize: 15, fontWeight: 700, gap: 8, transition: `background ${DUR.fast}s, color ${DUR.fast}s` }}
+        style={{ height: 50, borderRadius: 14, border: "none", background: changes.length ? COLORS.navy : COLORS.soft, color: changes.length ? "#FFFFFF" : COLORS.inkSoft, fontSize: 15, fontWeight: 600, gap: 8, transition: `background ${DUR.fast}s, color ${DUR.fast}s` }}
       >
         <Check size={17} />
         {changes.length ? `Simpan ${changes.length} perubahan` : "Belum ada perubahan"}
@@ -3734,7 +3733,7 @@ function LabelSheet({ items, initialIds, onClose }) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1, transition: { duration: DUR.fast } }}
                 exit={{ opacity: 0, transition: { duration: DUR.micro } }}
-                style={{ width: "62%", aspectRatio: "210 / 297", background: "#FFFFFF", borderRadius: 6, boxShadow: "0 2px 12px rgba(38,49,77,0.12)" }}
+                style={{ width: "62%", aspectRatio: "210 / 297", background: "#FFFFFF", borderRadius: 6, boxShadow: "0 2px 12px rgba(43,42,37,0.12)" }}
               />
             ) : (
               <motion.div key="empty" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} style={{ width: "62%", aspectRatio: "210 / 297", borderRadius: 6, border: `1px dashed ${COLORS.border}`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12.5, color: COLORS.inkSoft, textAlign: "center", padding: 10 }}>
@@ -3754,7 +3753,7 @@ function LabelSheet({ items, initialIds, onClose }) {
         <button type="button" disabled={!chosen.length || !!busy} onClick={() => run("share")} className="flex-1 flex items-center justify-center" style={{ height: 50, gap: 8, borderRadius: 14, border: `1px solid ${COLORS.border}`, background: "#FFFFFF", color: COLORS.navy, fontSize: 14.5, fontWeight: 600, opacity: chosen.length ? 1 : 0.5 }}>
           {busy === "share" ? <RefreshSpin /> : <Share2 size={17} />} Simpan gambar
         </button>
-        <button type="button" disabled={!chosen.length || !!busy} onClick={() => run("print")} className="flex-1 flex items-center justify-center" style={{ height: 50, gap: 8, borderRadius: 14, border: "none", background: chosen.length ? COLORS.navy : COLORS.soft, color: chosen.length ? "#FFFFFF" : COLORS.inkSoft, fontSize: 14.5, fontWeight: 700 }}>
+        <button type="button" disabled={!chosen.length || !!busy} onClick={() => run("print")} className="flex-1 flex items-center justify-center" style={{ height: 50, gap: 8, borderRadius: 14, border: "none", background: chosen.length ? COLORS.navy : COLORS.soft, color: chosen.length ? "#FFFFFF" : COLORS.inkSoft, fontSize: 14.5, fontWeight: 600 }}>
           {busy === "print" ? <RefreshSpin /> : <Printer size={17} />} Cetak
         </button>
       </div>
@@ -3784,7 +3783,7 @@ function ItemDetailSheet({ item, activeEntry, onClose, onEdit, onDelete, onAddTo
         <div className="flex items-center" style={{ gap: 14 }}>
           <LetterAvatar name={item.name} status={status} size={52} radius={17} fontSize={24} />
           <div className="flex-1 min-w-0">
-            <div className="truncate" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize: 24, lineHeight: 1.1 }}>
+            <div className="truncate" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 24, lineHeight: 1.1 }}>
               {item.name}
             </div>
             <div style={{ fontSize: 13, color: STATUS_TEXT[status], marginTop: 2 }}>{STATUS_META[status].label}</div>
@@ -3811,13 +3810,13 @@ function ItemDetailSheet({ item, activeEntry, onClose, onEdit, onDelete, onAddTo
             <div className="grid" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
               <div style={{ background: COLORS.soft, borderRadius: 16, padding: "12px 14px" }}>
                 <div style={{ fontSize: 12, color: COLORS.inkSoft }}>Sisa sekarang</div>
-                <div style={{ fontSize: 22, fontWeight: 700, marginTop: 2 }}>
+                <div style={{ fontSize: 22, fontWeight: 600, marginTop: 2 }}>
                   {fmtQty(qty)} <span style={{ fontSize: 13, fontWeight: 500, color: COLORS.inkSoft }}>{item.unit}</span>
                 </div>
               </div>
               <div style={{ background: COLORS.soft, borderRadius: 16, padding: "12px 14px" }}>
                 <div style={{ fontSize: 12, color: COLORS.inkSoft }}>Batas minimum</div>
-                <div style={{ fontSize: 22, fontWeight: 700, marginTop: 2 }}>
+                <div style={{ fontSize: 22, fontWeight: 600, marginTop: 2 }}>
                   {min > 0 ? fmtQty(min) : "–"} {min > 0 && <span style={{ fontSize: 13, fontWeight: 500, color: COLORS.inkSoft }}>{item.unit}</span>}
                 </div>
               </div>
@@ -4177,7 +4176,7 @@ function ToBuyPage({ toBuy, items, places, search, setSearch, filter, setFilter,
       };
       return [...byPlace.entries()]
         .sort((a, b) => order(a[0]) - order(b[0]) || a[0].localeCompare(b[0], "id"))
-        .map(([k, rows]) => ({ key: `p-${k}`, title: k ? k.toUpperCase() : "TEMPAT BELUM DIPILIH", muted: !k, rows }));
+        .map(([k, rows]) => ({ key: `p-${k}`, title: k ? k : "TEMPAT BELUM DIPILIH", muted: !k, rows }));
     }
 
     // Sudah dibeli: per hari pembelian, terbaru di atas.
@@ -4190,7 +4189,7 @@ function ToBuyPage({ toBuy, items, places, search, setSearch, filter, setFilter,
         if (!byDay.has(key)) byDay.set(key, []);
         byDay.get(key).push(e);
       });
-    return [...byDay.entries()].map(([k, rows]) => ({ key: `d-${k}`, title: k.toUpperCase(), muted: false, rows }));
+    return [...byDay.entries()].map(([k, rows]) => ({ key: `d-${k}`, title: k, muted: false, rows }));
   }, [toBuy, search, filter, places, lingering]);
 
   useEffect(() => {
@@ -4219,12 +4218,12 @@ function ToBuyPage({ toBuy, items, places, search, setSearch, filter, setFilter,
           <FilterTile group="tobuy" label="Sudah Dibeli" value={boughtCount} color={COLORS.safe} active={filter === "bought"} onClick={() => setFilter("bought")} />
         </div>
 
-        <div className="flex items-center gap-2.5" style={{ background: COLORS.card, borderRadius: 999, padding: "0 18px", height: 46, boxShadow: "0 2px 10px rgba(38,49,77,0.05)" }}>
+        <div className="flex items-center gap-2.5" style={{ background: COLORS.card, borderRadius: 999, padding: "0 18px", height: 46, boxShadow: "0 2px 10px rgba(43,42,37,0.05)" }}>
           <Search size={18} color={COLORS.inkSoft} />
           <input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Cari di daftar ini..."
+            placeholder="Cari di daftar ini"
             aria-label="Cari di daftar Akan Dibeli"
             className="flex-1 bg-transparent"
             style={{ color: COLORS.ink, outline: "none", border: "none" }}
@@ -4246,7 +4245,7 @@ function ToBuyPage({ toBuy, items, places, search, setSearch, filter, setFilter,
               <CollapseList spacing={16}>
                 {groups.map((g) => (
                   <section key={g.key} className="flex flex-col" style={{ gap: 8 }}>
-                    <div style={{ padding: "0 4px", fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: g.muted ? COLORS.inkSoft : COLORS.iconBuyText }}>
+                    <div style={{ padding: "0 4px", fontSize: 12, fontWeight: 600, color: g.muted ? COLORS.inkSoft : COLORS.iconBuyText }}>
                       {g.title} · <RollingNumber value={g.rows.length} />
                     </div>
                     <div style={{ background: COLORS.card, borderRadius: 20, boxShadow: CARD_SHADOW }}>
@@ -4372,7 +4371,7 @@ function BuySheet({ entry, item, onClose, onConfirm }) {
             <Check size={20} strokeWidth={2.6} />
           </div>
           <div className="min-w-0">
-            <div className="truncate" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize: 22, lineHeight: 1.1 }}>
+            <div className="truncate" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 22, lineHeight: 1.1 }}>
               {item.name} sudah dibeli
             </div>
             <div style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 2 }}>Berapa yang dibeli?</div>
@@ -4396,7 +4395,7 @@ function BuySheet({ entry, item, onClose, onConfirm }) {
           <div className="flex items-center" style={{ gap: 12, border: `1px solid ${COLORS.border}`, borderRadius: 18, padding: "14px 16px" }}>
             <div className="flex-1">
               <div style={{ fontSize: 12, color: COLORS.inkSoft }}>Stok sekarang</div>
-              <div style={{ fontSize: 18, fontWeight: 700, color: STATUS_TEXT[nowStatus] }}>
+              <div style={{ fontSize: 18, fontWeight: 600, color: STATUS_TEXT[nowStatus] }}>
                 {fmtQty(now)} {item.unit}
               </div>
             </div>
@@ -4407,7 +4406,7 @@ function BuySheet({ entry, item, onClose, onConfirm }) {
                 initial={false}
                 animate={{ color: STATUS_TEXT[afterStatus] }}
                 transition={{ duration: DUR.fast }}
-                style={{ fontSize: 18, fontWeight: 700 }}
+                style={{ fontSize: 18, fontWeight: 600 }}
               >
                 <RollingNumber value={fmtQty(after)} /> {item.unit}
               </motion.div>
@@ -4559,7 +4558,7 @@ function ToBuyFormModal({ mode, entry, items, toBuy, preselectItemId, places, on
                     <input
                       value={query}
                       onChange={(e) => setQuery(e.target.value)}
-                      placeholder="Cari barang stok..."
+                      placeholder="Cari barang stok"
                       aria-label="Cari barang stok"
                       className="flex-1 bg-transparent"
                       style={{ border: "none", outline: "none", color: COLORS.ink }}
@@ -4767,10 +4766,10 @@ function ToBuyFormModal({ mode, entry, items, toBuy, preselectItemId, places, on
 
 // Kartu filter Agenda — komponen bersama dengan warna teal.
 function AgendaTile(props) {
-  return <Tile activeBg={AG.primary} inkSoft={AG.muted} shadowRgb="23,64,61" {...props} />;
+  return <Tile activeBg={AG.primary} inkSoft={AG.muted} shadowRgb="43,42,37" {...props} />;
 }
 
-const AG_CARD_SHADOW = "0 1px 2px rgba(23,64,61,0.04), 0 6px 18px rgba(23,64,61,0.05)";
+const AG_CARD_SHADOW = "0 1px 2px rgba(43,42,37,0.04), 0 6px 18px rgba(43,42,37,0.05)";
 
 function fmtShortDay(dateStr) {
   if (!dateStr) return "";
@@ -4818,10 +4817,10 @@ function taskGroupKey(task) {
 }
 
 const TASK_GROUPS = [
-  { key: "overdue", title: "TERLAMBAT", color: "#B83A2E", danger: true },
-  { key: "week", title: "MINGGU INI", color: "#A8650F" },
-  { key: "later", title: "NANTI", color: "#6B716D" },
-  { key: "none", title: "TANPA TANGGAL", color: "#6B716D" },
+  { key: "overdue", title: "Terlambat", color: "#B83A2E", danger: true },
+  { key: "week", title: "Minggu ini", color: "#A8650F" },
+  { key: "later", title: "Nanti", color: "#6B716D" },
+  { key: "none", title: "Tanpa tanggal", color: "#6B716D" },
 ];
 
 function taskSortValue(t) {
@@ -4858,7 +4857,7 @@ function AgendaPage({ tasks, dueThreshold, search, setSearch, filter, setFilter,
       const list = tasks
         .filter((t) => (t.done || lingering.includes(t.id)) && match(t))
         .sort((a, b) => new Date(b.doneAt || 0) - new Date(a.doneAt || 0));
-      return list.length ? [{ key: "done", title: "SELESAI", color: AG.safe, rows: list }] : [];
+      return list.length ? [{ key: "done", title: "Selesai", color: AG.safe, rows: list }] : [];
     }
 
     const list = tasks.filter((t) => (!t.done || lingering.includes(t.id)) && match(t));
@@ -4903,7 +4902,7 @@ function AgendaPage({ tasks, dueThreshold, search, setSearch, filter, setFilter,
               <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>
                 {new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
               </div>
-              <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize: 26, lineHeight: 1.1, color: "#FFFFFF" }}>Agenda Rumah</h1>
+              <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: "#FFFFFF" }}>Agenda Rumah</h1>
             </div>
             <div className="flex items-center shrink-0" style={{ gap: 6 }}>
               {notifSlot}
@@ -4935,7 +4934,7 @@ function AgendaPage({ tasks, dueThreshold, search, setSearch, filter, setFilter,
                 <input
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
-                  placeholder="Cari tugas..."
+                  placeholder="Cari tugas"
                   aria-label="Cari tugas"
                   className="flex-1 bg-transparent"
                   style={{ color: AG.ink, outline: "none", border: "none" }}
@@ -4956,7 +4955,7 @@ function AgendaPage({ tasks, dueThreshold, search, setSearch, filter, setFilter,
                   <CollapseList spacing={16}>
                     {groups.map((g) => (
                       <section key={g.key} className="flex flex-col" style={{ gap: 8 }}>
-                        <div style={{ padding: "0 4px", fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: g.color }}>
+                        <div style={{ padding: "0 4px", fontSize: 12, fontWeight: 600, color: g.color }}>
                           {g.title} · <RollingNumber value={g.rows.length} />
                         </div>
                         <motion.div
@@ -5003,7 +5002,7 @@ function AgendaPage({ tasks, dueThreshold, search, setSearch, filter, setFilter,
         onAdd={() => onAddTask()}
         color={AG.primary}
         accent={AG.accent}
-        shadowRgb="23,64,61"
+        shadowRgb="43,42,37"
         addTitle="Tambah tugas"
       />
     </div>
@@ -5141,7 +5140,7 @@ function CalendarView({ tasks, dueThreshold, lingering = [], onToggleDone, onOpe
     <div>
       <div style={{ background: AG.card, borderRadius: 22, padding: "14px 12px 12px", boxShadow: AG_CARD_SHADOW }}>
         <div className="flex items-center justify-between" style={{ gap: 8, padding: "0 4px 10px" }}>
-          <div className="min-w-0 capitalize whitespace-nowrap" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize: 21, lineHeight: 1.1 }}>
+          <div className="min-w-0 capitalize whitespace-nowrap" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 21, lineHeight: 1.1 }}>
             <RollingNumber value={monthLabel} />
           </div>
           <div className="flex items-center shrink-0" style={{ gap: 6 }}>
@@ -5182,7 +5181,7 @@ function CalendarView({ tasks, dueThreshold, lingering = [], onToggleDone, onOpe
 
         <div className="grid grid-cols-7" style={{ paddingBottom: 4 }}>
           {["Min", "Sen", "Sel", "Rab", "Kam", "Jum", "Sab"].map((d, i) => (
-            <div key={d} className="text-center uppercase" style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.04em", color: i === 0 || i === 6 ? AG.outText : AG.muted }}>
+            <div key={d} className="text-center" style={{ fontSize: 11, fontWeight: 600, color: i === 0 || i === 6 ? AG.outText : AG.muted }}>
               {d}
             </div>
           ))}
@@ -5239,7 +5238,7 @@ function CalendarView({ tasks, dueThreshold, lingering = [], onToggleDone, onOpe
                       <motion.span
                         layoutId={`cal-sel-${year}-${month}`}
                         className="absolute inset-0"
-                        style={{ borderRadius: 14, background: AG.primary, boxShadow: "0 6px 14px -6px rgba(23,64,61,0.6)" }}
+                        style={{ borderRadius: 14, background: AG.primary, boxShadow: "0 6px 14px -6px rgba(43,42,37,0.6)" }}
                         transition={SPRING.snappy}
                       />
                     )}
@@ -5284,7 +5283,7 @@ function CalendarView({ tasks, dueThreshold, lingering = [], onToggleDone, onOpe
 
       <div className="flex items-center justify-between" style={{ gap: 8, margin: "18px 4px 10px" }}>
         <div className="min-w-0">
-          <div className="capitalize truncate" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize: 18, lineHeight: 1.15 }}>
+          <div className="capitalize truncate" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 18, lineHeight: 1.15 }}>
             <FadeSwap swapKey={selectedDate}>{selectedLabel}</FadeSwap>
           </div>
           <div style={{ fontSize: 12.5, color: AG.muted }}>
@@ -5319,7 +5318,7 @@ function CalendarView({ tasks, dueThreshold, lingering = [], onToggleDone, onOpe
             )}
             {selectedProjected.length > 0 && (
               <div className="flex flex-col" style={{ gap: 8 }}>
-                <div style={{ padding: "0 4px", fontSize: 12, fontWeight: 700, letterSpacing: "0.06em", color: AG.muted }}>JADWAL BERULANG BERIKUTNYA</div>
+                <div style={{ padding: "0 4px", fontSize: 12, fontWeight: 600, color: AG.muted }}>Jadwal berulang berikutnya</div>
                 <div style={{ background: AG.card, borderRadius: 20, border: `1px dashed ${AG.border}` }}>
                   {selectedProjected.map((t, i) => (
                     <ProjectedTaskRow key={`${t.id}-${t.occurrence}`} task={t} first={i === 0} />
@@ -5419,7 +5418,7 @@ function TaskDetailSheet({ task, threshold, onClose, onToggle, onEdit, onDelete 
         <span style={{ width: 7, height: 7, borderRadius: 99, background: dot }} />
         {label}
       </div>
-      <div style={{ fontSize: 15.5, fontWeight: 700, marginTop: 3, color: color || AG.ink }}>{value}</div>
+      <div style={{ fontSize: 15.5, fontWeight: 600, marginTop: 3, color: color || AG.ink }}>{value}</div>
     </div>
   );
   const overdue = !task.done && task.deadline && daysUntil(task.deadline) < 0;
@@ -5429,7 +5428,7 @@ function TaskDetailSheet({ task, threshold, onClose, onToggle, onEdit, onDelete 
       <div className="flex flex-col" style={{ gap: 16 }}>
         <div className="flex items-start" style={{ gap: 12 }}>
           <div className="flex-1 min-w-0">
-            <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 700, fontSize: 23, lineHeight: 1.15 }}>{task.title}</div>
+            <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 23, lineHeight: 1.15 }}>{task.title}</div>
             <div style={{ fontSize: 13, color: line.color, marginTop: 3 }}>{line.text}</div>
           </div>
           <button
@@ -5850,11 +5849,10 @@ function HistoryPanel({ activity, onClose }) {
           {groups.map((g, gi) => (
             <StaggerItem key={g.label}>
               <div
-                className="uppercase"
+                
                 style={{
                   fontSize: 11,
-                  letterSpacing: 0.6,
-                  fontWeight: 700,
+                  fontWeight: 600,
                   color: COLORS.primaryLight,
                   paddingTop: gi === 0 ? 0 : 18,
                   paddingBottom: 8,

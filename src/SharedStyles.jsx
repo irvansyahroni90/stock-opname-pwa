@@ -9,7 +9,7 @@ import React from "react";
 export function SharedStyles() {
   return (
     <style>{`
-      @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Outfit:wght@300..700&family=IBM+Plex+Mono:wght@500;600&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..600&family=Outfit:wght@300..600&display=swap');
       * { box-sizing: border-box; }
       ::placeholder { color: #A6A296; }
 

@@ -11,7 +11,7 @@ import { SPRING, DUR } from "./motion";
 //
 // tabs: [{ key, label, icon }]
 // id: nama unik per aplikasi, supaya kapsul tiap aplikasi tidak tertukar.
-export function BottomNav({ id, tabs, active, onChange, onAdd, showAdd = true, color, accent, shadowRgb = "38,49,77", addTitle = "Tambah" }) {
+export function BottomNav({ id, tabs, active, onChange, onAdd, showAdd = true, color, accent, shadowRgb = "43,42,37", addTitle = "Tambah" }) {
   return (
     <motion.div
       className="fixed left-0 right-0 z-40 flex justify-center px-4 pointer-events-none"

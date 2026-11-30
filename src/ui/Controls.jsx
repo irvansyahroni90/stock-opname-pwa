@@ -186,7 +186,7 @@ export function Stepper({
             border: "none",
             outline: "none",
             background: "transparent",
-            fontWeight: 700,
+            fontWeight: 600,
             color: ink,
             padding: 0,
             fontFamily: "inherit",
@@ -283,7 +283,7 @@ export function SheetHeader({ title, sub, onClose, titleFont = "'Baloo 2', cursi
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 14 }}>
       <div style={{ minWidth: 0 }}>
-        <div style={{ fontFamily: titleFont, fontWeight: 700, fontSize: 22, lineHeight: 1.15 }}>{title}</div>
+        <div style={{ fontFamily: titleFont, fontWeight: 600, fontSize: 22, lineHeight: 1.15 }}>{title}</div>
         {sub && <div style={{ fontSize: 12.5, opacity: 0.7, marginTop: 2 }}>{sub}</div>}
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>

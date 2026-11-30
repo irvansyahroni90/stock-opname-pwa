@@ -64,7 +64,7 @@ function Tooltip({ x, width, children }) {
       animate={{ opacity: 1, y: 0, transition: { duration: DUR.micro } }}
       exit={{ opacity: 0, transition: { duration: 0.1 } }}
     >
-      <div style={{ background: "#FFFFFF", borderRadius: 12, padding: "8px 10px", boxShadow: "0 6px 20px rgba(18,48,30,0.16)", border: "1px solid #EEEDE6" }}>
+      <div style={{ background: "#FFFFFF", borderRadius: 12, padding: "8px 10px", boxShadow: "0 6px 20px rgba(43,42,37,0.16)", border: "1px solid #EEEDE6" }}>
         {children}
       </div>
     </motion.div>
@@ -344,7 +344,7 @@ export function Donut({ slices, total, size = 168, stroke = 22, centerLabel, cen
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 pointer-events-none">
         <div style={{ fontSize: 11, color: INK.soft }}>{centerLabel}</div>
-        <div style={{ fontWeight: 700, fontSize: 15, color: INK.text, lineHeight: 1.25 }}>{centerValue}</div>
+        <div style={{ fontWeight: 600, fontSize: 15, color: INK.text, lineHeight: 1.25 }}>{centerValue}</div>
       </div>
     </div>
   );

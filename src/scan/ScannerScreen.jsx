@@ -68,13 +68,13 @@ function CodeOverlay({ box, frame, resolve, numbered, fit }) {
             {numbered ? (
               <>
                 <circle cx={cx} cy={cy} r={r} fill={col} stroke="#0B0F1A" strokeWidth={1.5} />
-                <text x={cx} y={cy + r * 0.36} textAnchor="middle" fontSize={r * 1.05} fontWeight={700} fill="#0B0F1A">
+                <text x={cx} y={cy + r * 0.36} textAnchor="middle" fontSize={r * 1.05} fontWeight={600} fill="#0B0F1A">
                   {item ? "✓" : "?"}
                 </text>
               </>
             ) : (
               item && (
-                <text x={cx} y={Math.max(...pts.map((p) => p[1])) + 18} textAnchor="middle" fontSize={13} fontWeight={700} fill="#FFFFFF" stroke="#0B0F1A" strokeWidth={3} paintOrder="stroke">
+                <text x={cx} y={Math.max(...pts.map((p) => p[1])) + 18} textAnchor="middle" fontSize={13} fontWeight={600} fill="#FFFFFF" stroke="#0B0F1A" strokeWidth={3} paintOrder="stroke">
                   {item.name.length > 18 ? item.name.slice(0, 17) + "…" : item.name}
                 </text>
               )
@@ -393,12 +393,12 @@ export function ScannerScreen({ codes, onAddCodes, resolve, onClose, onContinue,
                       <div className="flex items-center justify-center" style={{ width: 64, height: 64, borderRadius: 22, background: "rgba(255,255,255,0.08)" }}>
                         <ScanLine size={30} />
                       </div>
-                      <div style={{ fontSize: 17, fontWeight: 700 }}>Foto semua labelnya sekaligus</div>
+                      <div style={{ fontSize: 17, fontWeight: 600 }}>Foto semua labelnya sekaligus</div>
                       <div style={{ fontSize: 13, lineHeight: 1.55, color: "rgba(255,255,255,0.7)", maxWidth: 300 }}>
                         Semua label di foto dibaca — 20, 30 atau lebih. Pastikan tiap label terlihat utuh, cukup terang, dan tidak buram.
                       </div>
                       <div className="flex flex-col w-full" style={{ gap: 10, maxWidth: 300, marginTop: 6 }}>
-                        <button type="button" onClick={() => cameraInput.current && cameraInput.current.click()} className="flex items-center justify-center" style={{ height: 50, gap: 9, borderRadius: 16, border: "none", background: accent, color: "#FFFFFF", fontSize: 15, fontWeight: 700 }}>
+                        <button type="button" onClick={() => cameraInput.current && cameraInput.current.click()} className="flex items-center justify-center" style={{ height: 50, gap: 9, borderRadius: 16, border: "none", background: accent, color: "#FFFFFF", fontSize: 15, fontWeight: 600 }}>
                           <Camera size={18} /> Ambil foto
                         </button>
                         <button type="button" onClick={() => galleryInput.current && galleryInput.current.click()} className="flex items-center justify-center" style={{ height: 50, gap: 9, borderRadius: 16, border: "1px solid rgba(255,255,255,0.22)", background: "transparent", color: "#FFFFFF", fontSize: 15, fontWeight: 600 }}>
@@ -462,7 +462,7 @@ export function ScannerScreen({ codes, onAddCodes, resolve, onClose, onContinue,
             disabled={!codes.length || busy}
             onClick={onContinue}
             className="w-full flex items-center justify-center"
-            style={{ marginTop: 10, height: 50, borderRadius: 16, border: "none", background: codes.length && !busy ? accent : "rgba(255,255,255,0.10)", color: codes.length && !busy ? "#FFFFFF" : "rgba(255,255,255,0.45)", fontSize: 15, fontWeight: 700, transition: `background ${DUR.fast}s, color ${DUR.fast}s` }}
+            style={{ marginTop: 10, height: 50, borderRadius: 16, border: "none", background: codes.length && !busy ? accent : "rgba(255,255,255,0.10)", color: codes.length && !busy ? "#FFFFFF" : "rgba(255,255,255,0.45)", fontSize: 15, fontWeight: 600, transition: `background ${DUR.fast}s, color ${DUR.fast}s` }}
           >
             {known.items.length ? `Lanjut · atur ${known.items.length} stok` : "Lanjut"}
           </button>
