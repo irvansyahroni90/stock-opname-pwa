@@ -85,6 +85,7 @@ import {
   SPRING,
   DUR,
   EASE,
+  DASH,
 } from "./ui";
 
 // Palet khusus Kas Rumah — hijau hutan pekat dengan aksen oranye.
@@ -1388,7 +1389,7 @@ function KasHero({ layoutId, fadeIn, notifSlot, onBackToPicker, onOpenMenu }) {
   // Bilah hijau ringkas (sama seperti Agenda) — lapisan warnanya berubah
   // bentuk dari kartu di halaman awal; isinya menyusul.
   return (
-    <HeroBar color={COLORS.primary} layoutId={layoutId} fadeIn={fadeIn}>
+    <HeroBar color={DASH.kas} layoutId={layoutId} fadeIn={fadeIn} icon={Wallet}>
       <div className="flex items-center justify-between" style={{ gap: 10, minHeight: 44 }}>
         <div className="min-w-0">
           <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>

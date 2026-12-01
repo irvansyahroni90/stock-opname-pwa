@@ -90,6 +90,14 @@ import {
   DUR,
   EASE,
   EXIT,
+  DASH,
+  DASH_CARD_SHADOW,
+  DASH_BUTTON_SHADOW,
+  HeaderScene,
+  CardDecorationStock,
+  CardDecorationFinance,
+  CardDecorationAgenda,
+  BottomLeaves,
 } from "./ui";
 
 const COLORS = {
@@ -511,6 +519,28 @@ function loginErrorMessage(err) {
 
 // Empat ikon kecil 2x2 di sudut kartu — murni hiasan yang menggambarkan isi
 // aplikasinya, bukan tombol.
+function CardGlyphs({ icons, tint, solid, glyphColor }) {
+  return (
+    <div
+      className="absolute grid gap-2 pointer-events-none select-none"
+      style={{ right: 16, top: 16, gridTemplateColumns: "repeat(2, 1fr)" }}
+      aria-hidden="true"
+    >
+      {icons.map((Ic, i) => (
+        <span
+          key={i}
+          className="flex items-center justify-center"
+          // Dua kotak diberi latar pekat, dua sisanya terang — persis pola
+          // selang-seling pada desain.
+          style={{ width: 46, height: 46, borderRadius: 16, background: i === 0 || i === 3 ? tint : solid }}
+        >
+          <Ic size={20} color={glyphColor} />
+        </span>
+      ))}
+    </div>
+  );
+}
+
 // returning: { key, morph } — kartu mana yang baru ditinggalkan, dan apakah
 // kartu sambutannya tadi terlihat (kalau ya, kartu ini mengerut kembali dari
 // sana; kalau tidak, kartu ini cukup muncul biasa).
@@ -531,45 +561,64 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
       title: "Stok Rumah",
       subtitle: "Stok barang dan daftar belanja",
       icon: Package,
-      cardBg: COLORS.navy,
-      iconBg: COLORS.accent,
+      cardBg: DASH.stok,
+      Decor: CardDecorationStock,
+      iconBg: DASH.terracotta,
       iconFg: "#fff",
       titleColor: "#fff",
-      subColor: "rgba(255,255,255,0.70)",
+      subColor: DASH.cardMuted,
+      glyphs: [Package, Milk, Trash2, LayoutGrid],
+      glyphTint: "rgba(224,138,60,0.28)",
+      glyphSolid: "rgba(255,255,255,0.10)",
+      glyphColor: "rgba(255,255,255,0.72)",
+      blobColor: "rgba(255,255,255,0.05)",
     },
     {
       key: "kas",
       title: "Kas Rumah",
       subtitle: "Pemasukan dan pengeluaran",
       icon: Wallet,
-      cardBg: "#12301E",
-      iconBg: "#DC8A2C",
+      cardBg: DASH.kas,
+      Decor: CardDecorationFinance,
+      iconBg: DASH.amber,
       iconFg: "#fff",
       titleColor: "#fff",
-      subColor: "rgba(255,255,255,0.70)",
+      subColor: DASH.cardMuted,
+      glyphs: [Banknote, Wallet, Receipt, BarChart3],
+      glyphTint: "rgba(220,138,44,0.28)",
+      glyphSolid: "rgba(255,255,255,0.10)",
+      glyphColor: "rgba(255,255,255,0.72)",
+      blobColor: "rgba(255,255,255,0.05)",
     },
     {
       key: "agenda",
       title: "Agenda Rumah",
       subtitle: "Tugas dan jadwal rumah tangga",
       icon: CalendarCheck2,
-      cardBg: AG.primary,
-      iconBg: AG.accent,
+      cardBg: DASH.agenda,
+      Decor: CardDecorationAgenda,
+      iconBg: DASH.terracotta,
       iconFg: "#fff",
       titleColor: "#fff",
-      subColor: "rgba(255,255,255,0.68)",
+      subColor: DASH.cardMuted,
+      glyphs: [Clock, CheckCircle2, Pencil, Calendar],
+      glyphTint: "rgba(255,255,255,0.10)",
+      glyphSolid: "rgba(255,255,255,0.10)",
+      glyphColor: "rgba(255,255,255,0.80)",
+      blobColor: "rgba(255,255,255,0.05)",
     },
   ];
 
   const returnIdx = returning ? cards.findIndex((c) => c.key === returning.key) : -1;
 
   return (
-    <div className="flex flex-col h-full" style={{ color: COLORS.ink, fontFamily: APP_FONT, overflow: "hidden" }}>
-      <Backdrop color={COLORS.bg} />
+    <div className="relative flex flex-col h-full" style={{ color: COLORS.ink, fontFamily: APP_FONT, overflow: "hidden" }}>
+      <Backdrop color={DASH.canvas} />
+      <BottomLeaves />
 
       <div
         className="relative max-w-2xl mx-auto w-full flex flex-col flex-1 min-h-0 px-5"
-        style={{ paddingTop: "calc(env(safe-area-inset-top) + 14px)", paddingBottom: "max(14px, env(safe-area-inset-bottom))" }}
+        style={{ paddingTop: "calc(env(safe-area-inset-top) + 14px)", paddingBottom: "max(30px, calc(env(safe-area-inset-bottom) + 10px))" }}
       >
         {/* zIndex: panel notifikasi di header harus tetap di atas kartu. */}
         <motion.div
@@ -579,37 +628,38 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
           animate={{ opacity: 1, y: 0, transition: { ...SPRING.page, delay: 0.04 } }}
           exit={{ opacity: 0, transition: EXIT }}
         >
-          <div className="flex items-start justify-between gap-3">
+          <HeaderScene />
+          <div className="relative flex items-start justify-between gap-3" style={{ zIndex: 1 }}>
             <div className="min-w-0">
-              <div className="text-sm" style={{ color: COLORS.inkSoft }}>
+              <div style={{ fontSize: 14.5, color: DASH.muted }}>
                 {greeting}
                 {userName ? `, ${userName}` : ""}
               </div>
               <h1
                 style={{
-                  fontFamily: "'Baloo 2', cursive",
-                  fontWeight: 600,
-                  fontSize: 38,
-                  lineHeight: 1.05,
-                  color: COLORS.primary,
-                  marginTop: 2,
+                  fontFamily: "'DM Serif Display', Georgia, serif",
+                  fontWeight: 400,
+                  fontSize: "clamp(42px, 6vh, 52px)",
+                  lineHeight: 0.95,
+                  letterSpacing: "-0.01em",
+                  color: DASH.ink,
+                  marginTop: 4,
                 }}
               >
                 Frinirvan
               </h1>
-              <div className="flex items-center gap-3" style={{ marginTop: 1 }}>
+              <div className="flex items-center gap-3" style={{ marginTop: 6 }}>
                 <span
                   style={{
-                    fontFamily: "'Baloo 2', cursive",
                     fontWeight: 600,
-                    fontSize: 15,
-                    letterSpacing: "5px",
-                    color: COLORS.accent,
+                    fontSize: 14,
+                    letterSpacing: "0.30em",
+                    color: DASH.terracotta,
                   }}
                 >
                   TRACKER
                 </span>
-                <span style={{ flex: 1, height: 1, background: `linear-gradient(90deg, ${COLORS.accent}66, transparent)` }} />
+                <span style={{ width: 44, height: 1, background: `${DASH.terracotta}99` }} />
               </div>
             </div>
             <div className="flex items-center gap-2 shrink-0" style={{ marginTop: 4 }}>
@@ -617,7 +667,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
               <button
                 onClick={onLogout}
                 className="w-11 h-11 rounded-full flex items-center justify-center"
-                style={{ background: COLORS.card, boxShadow: "0 2px 10px rgba(43,42,37,0.08)" }}
+                style={{ background: COLORS.card, boxShadow: DASH_BUTTON_SHADOW }}
                 title="Keluar"
               >
                 <LogOut size={18} color={COLORS.primary} />
@@ -626,8 +676,8 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
           </div>
 
           <div
-            className="inline-flex items-center gap-2 capitalize"
-            style={{ marginTop: 16, background: COLORS.card, borderRadius: 999, padding: "10px 18px", fontSize: 14, color: COLORS.ink, boxShadow: "0 2px 10px rgba(43,42,37,0.05)" }}
+            className="relative inline-flex items-center gap-2 capitalize"
+            style={{ zIndex: 1, marginTop: 14, background: COLORS.card, borderRadius: 999, padding: "11px 16px", fontSize: 14.5, color: DASH.ink, boxShadow: DASH_BUTTON_SHADOW }}
           >
             <Calendar size={16} color={COLORS.iconBuyFg} />
             {todayLabel}
@@ -636,7 +686,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
 
         {/* Ketiga kartu berbagi sisa tinggi layar secara merata, jadi selalu
             muat tanpa perlu digulir — berapa pun tinggi layar HP-nya. */}
-        <div className="flex flex-col gap-3 flex-1 min-h-0" style={{ marginTop: 18 }}>
+        <div className="relative flex flex-col flex-1 min-h-0" style={{ marginTop: 20, gap: 14 }}>
           {cards.map((c, i) => {
             const Icon = c.icon;
             const isReturning = i === returnIdx;
@@ -654,7 +704,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
                 data-card={c.key}
                 onClick={() => onPick(c.key)}
                 className="relative w-full flex-1 min-h-0 text-left"
-                style={{ background: "transparent", borderRadius: 26 }}
+                style={{ background: "transparent", borderRadius: 30 }}
                 initial={morphIn ? false : { opacity: 0, y: fromY }}
                 animate={{ opacity: 1, y: 0, transition: { ...SPRING.page, delay } }}
                 exit={{ opacity: 0, y: 12, transition: EXIT }}
@@ -664,36 +714,31 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
                   aria-hidden="true"
                   layoutId={morphId(c.key)}
                   className="absolute inset-0"
-                  style={{ background: c.cardBg, ...CARD_CORNERS }}
+                  style={{ background: c.cardBg, boxShadow: DASH_CARD_SHADOW, ...CARD_CORNERS }}
                   transition={SPRING.page}
                 />
                 <motion.span
                   className="absolute inset-0 flex flex-col justify-end overflow-hidden"
-                  style={{ padding: 18, borderRadius: 26 }}
+                  style={{ padding: 18, borderRadius: 30 }}
                   initial={morphIn ? { opacity: 0 } : false}
                   animate={{ opacity: 1, transition: { delay: morphIn ? 0.24 : 0, duration: DUR.base } }}
                 >
+                  <c.Decor />
                   <span
                     className="absolute flex items-center justify-center"
-                    style={{ left: 18, top: 18, width: 48, height: 48, borderRadius: 16, background: c.iconBg }}
+                    style={{ left: 18, top: 18, width: 56, height: 56, borderRadius: 19, background: c.iconBg }}
                   >
-                    <Icon size={23} color={c.iconFg} />
+                    <Icon size={26} color={c.iconFg} />
                   </span>
-                  <span
-                    className="absolute flex items-center justify-center"
-                    style={{ right: 18, top: 18, width: 36, height: 36, borderRadius: 999, background: "rgba(255,255,255,0.12)" }}
-                    aria-hidden="true"
-                  >
-                    <ChevronRight size={18} color="#fff" />
-                  </span>
+                  <CardGlyphs icons={c.glyphs} tint={c.glyphTint} solid={c.glyphSolid} glyphColor={c.glyphColor} />
                   <span className="relative block">
                     <span
                       className="block"
-                      style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: c.titleColor }}
+                      style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontWeight: 400, fontSize: 30, lineHeight: 1.1, color: c.titleColor }}
                     >
                       {c.title}
                     </span>
-                    <span className="block" style={{ fontSize: 14, color: c.subColor, marginTop: 4 }}>
+                    <span className="block" style={{ fontSize: 14.5, lineHeight: 1.45, color: c.subColor, marginTop: 5 }}>
                       {c.subtitle}
                     </span>
                   </span>
@@ -733,7 +778,7 @@ function LoginScreen({ onLogin }) {
 
   return (
     <div
-      style={{ background: COLORS.bg, minHeight: "100vh", fontFamily: APP_FONT }}
+      style={{ ...PAGE_TEXTURE, minHeight: "100vh", fontFamily: APP_FONT }}
       className="flex items-center justify-center px-4"
     >
       <SharedStyles />
@@ -1923,7 +1968,7 @@ export default function App() {
   // Belum isi nama — tanya dulu sebelum masuk ke pemilihan aplikasi.
   if (askName) {
     return (
-      <div style={{ background: COLORS.bg, minHeight: "100vh", color: COLORS.ink, fontFamily: APP_FONT }}>
+      <div style={{ ...PAGE_TEXTURE, minHeight: "100vh", color: COLORS.ink, fontFamily: APP_FONT }}>
         <SharedStyles />
         <Overlay onClose={() => userName && setAskName(false)}>
           <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 20, color: COLORS.primary }} className="mb-1">
@@ -2037,7 +2082,7 @@ export default function App() {
                   <div className="max-w-2xl mx-auto px-4 pb-32">
                     {/* Bilah navy ringkas (sama seperti Agenda) — lapisan warnanya
                         berubah bentuk dari kartu di halaman awal; isinya menyusul. */}
-                    <HeroBar color={COLORS.navy} layoutId={view === "dashboard" ? morphId("stok") : undefined} fadeIn={!entryMorph}>
+                    <HeroBar color={DASH.stok} layoutId={view === "dashboard" ? morphId("stok") : undefined} fadeIn={!entryMorph} icon={Package}>
                       <div className="flex items-center justify-between" style={{ gap: 10 }}>
                         <div className="min-w-0">
                           <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>
@@ -3051,6 +3096,12 @@ function FilterTile(props) {
 /* ---------------- Stock page ---------------- */
 
 // Warna teks status yang lebih pekat supaya tetap terbaca di atas putih.
+// Latar halaman: krem hangat dengan titik-titik halus, supaya tidak polos.
+const PAGE_TEXTURE = {
+  background: COLORS.bg,
+  backgroundImage: "radial-gradient(rgba(43,42,37,0.075) 1px, transparent 1px)",
+  backgroundSize: "18px 18px",
+};
 const STATUS_TEXT = { safe: "#2A6E45", low: "#9E5219", out: "#B83A2E" };
 const CARD_SHADOW = "0 1px 2px rgba(43,42,37,0.04), 0 6px 18px rgba(43,42,37,0.05)";
 const LEVEL_ORDER = ["habis", "sedikit", "setengah", "banyak"];
@@ -4861,7 +4912,7 @@ function AgendaPage({ tasks, dueThreshold, search, setSearch, filter, setFilter,
       <div className="relative shrink-0 max-w-2xl mx-auto w-full px-4">
         {/* Bilah teal ringkas — lapisan warnanya berubah bentuk dari kartu
             di halaman awal, isinya menyusul. */}
-        <HeroBar color={AG.primary} layoutId={morphId("agenda")} fadeIn={!morphIn} marginBottom={14}>
+        <HeroBar color={DASH.agenda} layoutId={morphId("agenda")} fadeIn={!morphIn} marginBottom={14} icon={CalendarCheck2}>
           <div className="flex items-center justify-between" style={{ gap: 10 }}>
             <div className="min-w-0">
               <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>

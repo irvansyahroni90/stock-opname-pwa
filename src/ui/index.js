@@ -25,3 +25,13 @@ export {
 export { Hero, HeroBar, HeroSurface, HeroDecor, HeroContent, morphId, CARD_CORNERS, HERO_CORNERS, HERO_BAR_CORNERS, HERO_HEIGHT } from "./Hero";
 export { Segmented, Stepper, Chip, SheetHeader, FieldLabel } from "./Controls";
 export { AreaChart, PairBars, Donut } from "./Charts";
+export {
+  DASH,
+  DASH_CARD_SHADOW,
+  DASH_BUTTON_SHADOW,
+  HeaderScene,
+  CardDecorationStock,
+  CardDecorationFinance,
+  CardDecorationAgenda,
+  BottomLeaves,
+} from "./Ornaments";

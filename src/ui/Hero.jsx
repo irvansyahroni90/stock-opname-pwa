@@ -17,7 +17,7 @@ import { corners } from "./Effects";
 
 export const morphId = (key) => `app-card-${key}`;
 
-export const CARD_CORNERS = corners(26, 26, 26, 26);
+export const CARD_CORNERS = corners(30, 30, 30, 30);
 export const HERO_CORNERS = corners(0, 0, 30, 30);
 
 // Tinggi kartu sambutan (belum termasuk area poni iPhone).
@@ -41,12 +41,12 @@ export function HeroSurface({ color, layoutId, fadeIn, radii = HERO_CORNERS }) {
 
 // Lingkaran hiasan — ikut menyusul bersama isinya, supaya tidak "melayang"
 // sendirian sebelum latarnya sampai.
-export function HeroDecor() {
+export function HeroDecor({ radii = HERO_CORNERS, Icon }) {
   return (
     <motion.span
       aria-hidden="true"
       className="absolute inset-0 overflow-hidden pointer-events-none"
-      style={HERO_CORNERS}
+      style={radii}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { delay: 0.26, duration: DUR.base } }}
     >
@@ -58,6 +58,27 @@ export function HeroDecor() {
         className="absolute rounded-full"
         style={{ right: 28, bottom: -66, width: 165, height: 165, background: "rgba(255,255,255,0.05)" }}
       />
+      {Icon ? (
+        <Icon
+          size={104}
+          strokeWidth={1.25}
+          color="rgba(255,255,255,0.10)"
+          style={{ position: "absolute", right: 132, top: -6, transform: "rotate(-12deg)" }}
+        />
+      ) : null}
+      {Icon ? null : (
+        <span
+          className="absolute"
+          style={{
+            right: 18,
+            bottom: 10,
+            width: 44,
+            height: 20,
+            backgroundImage: "radial-gradient(rgba(255,255,255,0.28) 1.5px, transparent 1.5px)",
+            backgroundSize: "10px 10px",
+          }}
+        />
+      )}
     </motion.span>
   );
 }
@@ -106,10 +127,11 @@ export function Hero({ color, layoutId, fadeIn, marginBottom = 0, children }) {
 // dari halaman awal tetap berubah bentuk mendarat di bilah ini.
 export const HERO_BAR_CORNERS = corners(0, 0, 26, 26);
 
-export function HeroBar({ color, layoutId, fadeIn, marginBottom = 0, children }) {
+export function HeroBar({ color, layoutId, fadeIn, marginBottom = 0, icon, children }) {
   return (
     <div className="relative" style={{ zIndex: 1, marginLeft: -16, marginRight: -16, marginBottom }}>
       <HeroSurface color={color} layoutId={layoutId} fadeIn={fadeIn} radii={HERO_BAR_CORNERS} />
+      <HeroDecor radii={HERO_BAR_CORNERS} Icon={icon} />
       <HeroContent className="relative" style={{ padding: "calc(env(safe-area-inset-top) + 18px) 16px 16px" }}>
         {children}
       </HeroContent>

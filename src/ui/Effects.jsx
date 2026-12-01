@@ -38,7 +38,11 @@ export function Backdrop({ color }) {
     <motion.div
       aria-hidden="true"
       className="fixed inset-0"
-      style={{ background: color }}
+      style={{
+        background: color,
+        backgroundImage: "radial-gradient(rgba(43,42,37,0.075) 1px, transparent 1px)",
+        backgroundSize: "18px 18px",
+      }}
       initial={{ opacity: 0 }}
       animate={{ opacity: 1, transition: { duration: DUR.base, ease: EASE.standard } }}
     />
