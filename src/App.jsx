@@ -531,33 +531,33 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
       title: "Stok Rumah",
       subtitle: "Stok barang dan daftar belanja",
       icon: Package,
-      cardBg: COLORS.card,
+      cardBg: COLORS.navy,
       iconBg: COLORS.accent,
       iconFg: "#fff",
-      titleColor: COLORS.ink,
-      subColor: COLORS.inkSoft,
+      titleColor: "#fff",
+      subColor: "rgba(255,255,255,0.70)",
     },
     {
       key: "kas",
       title: "Kas Rumah",
       subtitle: "Pemasukan dan pengeluaran",
       icon: Wallet,
-      cardBg: COLORS.card,
-      iconBg: COLORS.primary,
+      cardBg: "#12301E",
+      iconBg: "#DC8A2C",
       iconFg: "#fff",
-      titleColor: COLORS.ink,
-      subColor: COLORS.inkSoft,
+      titleColor: "#fff",
+      subColor: "rgba(255,255,255,0.70)",
     },
     {
       key: "agenda",
       title: "Agenda Rumah",
       subtitle: "Tugas dan jadwal rumah tangga",
       icon: CalendarCheck2,
-      cardBg: AG.card,
-      iconBg: AG.primary,
+      cardBg: AG.primary,
+      iconBg: AG.accent,
       iconFg: "#fff",
-      titleColor: AG.ink,
-      subColor: AG.inkSoft,
+      titleColor: "#fff",
+      subColor: "rgba(255,255,255,0.68)",
     },
   ];
 
@@ -664,7 +664,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
                   aria-hidden="true"
                   layoutId={morphId(c.key)}
                   className="absolute inset-0"
-                  style={{ background: c.cardBg, ...CARD_CORNERS, border: `1px solid ${COLORS.border}`, boxShadow: "0 1px 2px rgba(43,42,37,0.04), 0 8px 22px rgba(43,42,37,0.06)" }}
+                  style={{ background: c.cardBg, ...CARD_CORNERS }}
                   transition={SPRING.page}
                 />
                 <motion.span
@@ -681,10 +681,10 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
                   </span>
                   <span
                     className="absolute flex items-center justify-center"
-                    style={{ right: 18, top: 18, width: 36, height: 36, borderRadius: 999, background: COLORS.soft }}
+                    style={{ right: 18, top: 18, width: 36, height: 36, borderRadius: 999, background: "rgba(255,255,255,0.12)" }}
                     aria-hidden="true"
                   >
-                    <ChevronRight size={18} color={COLORS.ink} />
+                    <ChevronRight size={18} color="#fff" />
                   </span>
                   <span className="relative block">
                     <span
@@ -1103,7 +1103,7 @@ export default function App() {
       onOpen={openNotif}
       onClose={() => setShowNotif(false)}
       onSelect={handleActivitySelect}
-      onDark={false}
+      onDark
     />
   );
 
@@ -2037,20 +2037,20 @@ export default function App() {
                   <div className="max-w-2xl mx-auto px-4 pb-32">
                     {/* Bilah navy ringkas (sama seperti Agenda) — lapisan warnanya
                         berubah bentuk dari kartu di halaman awal; isinya menyusul. */}
-                    <HeroBar color={COLORS.card} layoutId={view === "dashboard" ? morphId("stok") : undefined} fadeIn={!entryMorph}>
+                    <HeroBar color={COLORS.navy} layoutId={view === "dashboard" ? morphId("stok") : undefined} fadeIn={!entryMorph}>
                       <div className="flex items-center justify-between" style={{ gap: 10 }}>
                         <div className="min-w-0">
-                          <div className="capitalize truncate" style={{ fontSize: 12.5, color: COLORS.inkSoft }}>
+                          <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>
                             {todayLabel}
                           </div>
-                          <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: COLORS.ink }}>Stok Rumah</h1>
+                          <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: "#FFFFFF" }}>Stok Rumah</h1>
                         </div>
                         <div className="flex items-center shrink-0" style={{ gap: 6 }}>
                           {view === "dashboard" ? notifBellOnDark : null}
                           <button
                             onClick={() => attemptNavigate(closeApp)}
                             className="flex items-center justify-center"
-                            style={{ width: 44, height: 44, borderRadius: 999, border: "none", background: COLORS.soft, color: COLORS.ink }}
+                            style={{ width: 44, height: 44, borderRadius: 999, border: "none", background: "rgba(255,255,255,0.14)", color: "#FFFFFF" }}
                             title="Ganti aplikasi"
                           >
                             <LayoutGrid size={18} />
@@ -2058,7 +2058,7 @@ export default function App() {
                           <button
                             onClick={() => setShowUserMenu(true)}
                             className="flex items-center justify-center"
-                            style={{ width: 44, height: 44, borderRadius: 999, border: "none", background: COLORS.soft, color: COLORS.ink }}
+                            style={{ width: 44, height: 44, borderRadius: 999, border: "none", background: "rgba(255,255,255,0.14)", color: "#FFFFFF" }}
                             title="Menu"
                           >
                             <Menu size={18} />
@@ -4852,7 +4852,7 @@ function AgendaPage({ tasks, dueThreshold, search, setSearch, filter, setFilter,
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [highlightId]);
 
-  const barBtn = { width: 44, height: 44, borderRadius: 999, border: "none", background: COLORS.soft, color: COLORS.ink };
+  const barBtn = { width: 44, height: 44, borderRadius: 999, border: "none", background: "rgba(255,255,255,0.14)", color: "#FFFFFF" };
 
   return (
     <div className="h-full flex flex-col" style={{ color: AG.ink }}>
@@ -4861,13 +4861,13 @@ function AgendaPage({ tasks, dueThreshold, search, setSearch, filter, setFilter,
       <div className="relative shrink-0 max-w-2xl mx-auto w-full px-4">
         {/* Bilah teal ringkas — lapisan warnanya berubah bentuk dari kartu
             di halaman awal, isinya menyusul. */}
-        <HeroBar color={AG.card} layoutId={morphId("agenda")} fadeIn={!morphIn} marginBottom={14}>
+        <HeroBar color={AG.primary} layoutId={morphId("agenda")} fadeIn={!morphIn} marginBottom={14}>
           <div className="flex items-center justify-between" style={{ gap: 10 }}>
             <div className="min-w-0">
-              <div className="capitalize truncate" style={{ fontSize: 12.5, color: AG.inkSoft }}>
+              <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>
                 {new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
               </div>
-              <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: AG.ink }}>Agenda Rumah</h1>
+              <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: "#FFFFFF" }}>Agenda Rumah</h1>
             </div>
             <div className="flex items-center shrink-0" style={{ gap: 6 }}>
               {notifSlot}
