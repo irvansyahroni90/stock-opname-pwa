@@ -1383,18 +1383,18 @@ export default function KasRumahApp({
 // tempat mendarat walau datanya belum siap).
 function KasHero({ layoutId, fadeIn, notifSlot, onBackToPicker, onOpenMenu }) {
   const todayLabel = new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
-  const barBtn = { width: 44, height: 44, borderRadius: 999, border: "none", background: "rgba(255,255,255,0.14)", color: "#FFFFFF" };
+  const barBtn = { width: 44, height: 44, borderRadius: 999, border: "none", background: COLORS.soft, color: COLORS.ink };
 
   // Bilah hijau ringkas (sama seperti Agenda) — lapisan warnanya berubah
   // bentuk dari kartu di halaman awal; isinya menyusul.
   return (
-    <HeroBar color={COLORS.primary} layoutId={layoutId} fadeIn={fadeIn}>
+    <HeroBar color={COLORS.card} layoutId={layoutId} fadeIn={fadeIn}>
       <div className="flex items-center justify-between" style={{ gap: 10, minHeight: 44 }}>
         <div className="min-w-0">
-          <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>
+          <div className="capitalize truncate" style={{ fontSize: 12.5, color: COLORS.inkSoft }}>
             {todayLabel}
           </div>
-          <h1 style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 24, lineHeight: 1.15, color: "#FFFFFF" }}>Kas Rumah</h1>
+          <h1 style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 24, lineHeight: 1.15, color: COLORS.ink }}>Kas Rumah</h1>
         </div>
         {(onBackToPicker || onOpenMenu) && (
           <div className="flex items-center shrink-0" style={{ gap: 6 }}>
