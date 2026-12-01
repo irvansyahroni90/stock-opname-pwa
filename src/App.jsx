@@ -511,28 +511,6 @@ function loginErrorMessage(err) {
 
 // Empat ikon kecil 2x2 di sudut kartu — murni hiasan yang menggambarkan isi
 // aplikasinya, bukan tombol.
-function CardGlyphs({ icons, tint, solid, glyphColor }) {
-  return (
-    <div
-      className="absolute grid gap-2 pointer-events-none select-none"
-      style={{ right: 16, top: 16, gridTemplateColumns: "repeat(2, 1fr)" }}
-      aria-hidden="true"
-    >
-      {icons.map((Ic, i) => (
-        <span
-          key={i}
-          className="flex items-center justify-center"
-          // Dua kotak diberi latar pekat, dua sisanya terang — persis pola
-          // selang-seling pada desain.
-          style={{ width: 46, height: 46, borderRadius: 14, background: i === 0 || i === 3 ? tint : solid }}
-        >
-          <Ic size={20} color={glyphColor} />
-        </span>
-      ))}
-    </div>
-  );
-}
-
 // returning: { key, morph } — kartu mana yang baru ditinggalkan, dan apakah
 // kartu sambutannya tadi terlihat (kalau ya, kartu ini mengerut kembali dari
 // sana; kalau tidak, kartu ini cukup muncul biasa).
@@ -558,11 +536,6 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
       iconFg: "#fff",
       titleColor: "#fff",
       subColor: "rgba(255,255,255,0.70)",
-      glyphs: [Package, Milk, Trash2, LayoutGrid],
-      glyphTint: "rgba(224,138,60,0.28)",
-      glyphSolid: "rgba(255,255,255,0.10)",
-      glyphColor: "rgba(255,255,255,0.72)",
-      blobColor: "rgba(255,255,255,0.05)",
     },
     {
       key: "kas",
@@ -574,11 +547,6 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
       iconFg: "#fff",
       titleColor: "#fff",
       subColor: "rgba(255,255,255,0.70)",
-      glyphs: [Banknote, Wallet, Receipt, BarChart3],
-      glyphTint: "rgba(220,138,44,0.28)",
-      glyphSolid: "rgba(255,255,255,0.10)",
-      glyphColor: "rgba(255,255,255,0.72)",
-      blobColor: "rgba(255,255,255,0.05)",
     },
     {
       key: "agenda",
@@ -590,11 +558,6 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
       iconFg: "#fff",
       titleColor: "#fff",
       subColor: "rgba(255,255,255,0.68)",
-      glyphs: [Clock, CheckCircle2, Pencil, Calendar],
-      glyphTint: "rgba(255,255,255,0.10)",
-      glyphSolid: "rgba(255,255,255,0.10)",
-      glyphColor: "rgba(255,255,255,0.80)",
-      blobColor: "rgba(255,255,255,0.05)",
     },
   ];
 
@@ -711,24 +674,26 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
                   animate={{ opacity: 1, transition: { delay: morphIn ? 0.24 : 0, duration: DUR.base } }}
                 >
                   <span
-                    className="absolute rounded-full pointer-events-none"
-                    style={{ right: -30, bottom: -70, width: 190, height: 190, background: c.blobColor }}
-                  />
+                    className="absolute flex items-center justify-center"
+                    style={{ left: 18, top: 18, width: 48, height: 48, borderRadius: 16, background: c.iconBg }}
+                  >
+                    <Icon size={23} color={c.iconFg} />
+                  </span>
                   <span
                     className="absolute flex items-center justify-center"
-                    style={{ left: 18, top: 18, width: 52, height: 52, borderRadius: 17, background: c.iconBg }}
+                    style={{ right: 18, top: 18, width: 36, height: 36, borderRadius: 999, background: "rgba(255,255,255,0.12)" }}
+                    aria-hidden="true"
                   >
-                    <Icon size={25} color={c.iconFg} />
+                    <ChevronRight size={18} color="#fff" />
                   </span>
-                  <CardGlyphs icons={c.glyphs} tint={c.glyphTint} solid={c.glyphSolid} glyphColor={c.glyphColor} />
                   <span className="relative block">
                     <span
                       className="block"
-                      style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 24, lineHeight: 1.15, color: c.titleColor }}
+                      style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: c.titleColor }}
                     >
                       {c.title}
                     </span>
-                    <span className="block" style={{ fontSize: 13.5, color: c.subColor, marginTop: 1 }}>
+                    <span className="block" style={{ fontSize: 14, color: c.subColor, marginTop: 4 }}>
                       {c.subtitle}
                     </span>
                   </span>
