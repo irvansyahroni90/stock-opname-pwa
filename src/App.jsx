@@ -98,6 +98,8 @@ import {
   CardDecorationFinance,
   CardDecorationAgenda,
   BottomLeaves,
+  DISPLAY_FONT,
+  UI_FONT,
 } from "./ui";
 
 const COLORS = {
@@ -159,7 +161,7 @@ const AG = {
   outText: "#B83A2E",
 };
 
-const APP_FONT = "'Outfit', sans-serif";
+const APP_FONT = UI_FONT;
 
 // Warna pendar saat sebuah item dituju dari beranda/notifikasi.
 const HIGHLIGHT_RGB = "224,138,60";
@@ -640,7 +642,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
               </div>
               <h1
                 style={{
-                  fontFamily: "'DM Serif Display', Georgia, serif",
+                  fontFamily: DISPLAY_FONT,
                   fontWeight: 400,
                   fontSize: "clamp(42px, 6vh, 52px)",
                   lineHeight: 0.95,
@@ -737,7 +739,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
                   <span className="relative block">
                     <span
                       className="block"
-                      style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontWeight: 400, fontSize: "clamp(25px, 3.55vh, 30px)", lineHeight: 1.1, color: c.titleColor }}
+                      style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: "clamp(25px, 3.55vh, 30px)", lineHeight: 1.1, color: c.titleColor }}
                     >
                       {c.title}
                     </span>
@@ -806,7 +808,7 @@ function LoginScreen({ onLogin }) {
             className="mb-3"
             style={{ width: 96, height: "auto" }}
           />
-          <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 22, lineHeight: 1.15, textAlign: "center" }}>
+          <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 22, lineHeight: 1.15, textAlign: "center" }}>
             <span style={{ color: COLORS.primary }}>Frinirvan</span>{" "}
             <span style={{ color: COLORS.inkSoft, fontWeight: 500 }}>Tracker</span>
           </div>
@@ -1974,7 +1976,7 @@ export default function App() {
       <div style={{ ...PAGE_TEXTURE, minHeight: "100vh", color: COLORS.ink, fontFamily: APP_FONT }}>
         <SharedStyles />
         <Overlay onClose={() => userName && setAskName(false)}>
-          <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 20, color: COLORS.primary }} className="mb-1">
+          <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 20, color: COLORS.primary }} className="mb-1">
             Siapa kamu?
           </div>
           <p className="text-sm mb-4" style={{ color: COLORS.inkSoft }}>
@@ -2091,7 +2093,7 @@ export default function App() {
                           <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>
                             {todayLabel}
                           </div>
-                          <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: "#FFFFFF" }}>Stok Rumah</h1>
+                          <h1 style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 26, lineHeight: 1.1, color: "#FFFFFF" }}>Stok Rumah</h1>
                         </div>
                         <div className="flex items-center shrink-0" style={{ gap: 6 }}>
                           {view === "dashboard" ? notifBellOnDark : null}
@@ -2342,7 +2344,7 @@ export default function App() {
           <Overlay key="confirm-delete" onClose={() => setConfirmDelete(null)}>
             <div className="flex items-center gap-2 mb-2">
               <AlertTriangle size={18} color={COLORS.out} />
-              <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 18, color: COLORS.ink }}>
+              <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 18, color: COLORS.ink }}>
                 Hapus {confirmDelete.type === "item" ? "item" : confirmDelete.type === "tobuy" ? "item beli" : "tugas"}?
               </div>
             </div>
@@ -2372,7 +2374,7 @@ export default function App() {
           <Overlay key="blocked-notice" onClose={handleBlockedNoticeOk}>
             <div className="flex items-center gap-2 mb-2">
               <AlertTriangle size={18} color={COLORS.low} />
-              <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 18, color: COLORS.ink }}>
+              <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 18, color: COLORS.ink }}>
                 Perubahan belum disetujui
               </div>
             </div>
@@ -2565,7 +2567,7 @@ export default function App() {
           <Overlay key="restore" onClose={() => setPendingRestore(null)}>
             <div className="flex items-center gap-2 mb-2">
               <AlertTriangle size={18} color={COLORS.out} />
-              <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 18, color: COLORS.ink }}>
+              <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 18, color: COLORS.ink }}>
                 Pulihkan dari backup?
               </div>
             </div>
@@ -2598,7 +2600,7 @@ export default function App() {
           <Overlay key="restore-error" onClose={() => setRestoreError("")}>
             <div className="flex items-center gap-2 mb-2">
               <AlertTriangle size={18} color={COLORS.out} />
-              <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 18, color: COLORS.ink }}>
+              <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 18, color: COLORS.ink }}>
                 Gagal memulihkan
               </div>
             </div>
@@ -2756,7 +2758,7 @@ function NotifBell({ count, activity, open, onOpen, onClose, onSelect, onDark })
                 <Bell size={14} color={COLORS.iconAgendaFg} />
               </span>
               <div className="min-w-0">
-                <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 15, color: COLORS.ink, lineHeight: 1.2 }}>
+                <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 15, color: COLORS.ink, lineHeight: 1.2 }}>
                   Aktivitas Terbaru
                 </div>
                 <div className="text-[11px] mt-0.5" style={{ color: COLORS.inkSoft }}>3 hari terakhir</div>
@@ -2855,7 +2857,7 @@ function UserMenuPanel({ userName, userEmail, onClose, onChangeName, onOpenHisto
               {userName ? userName.charAt(0).toUpperCase() : "?"}
             </span>
             <div>
-              <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 16, color: COLORS.ink }}>{userName || "Belum diisi"}</div>
+              <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 16, color: COLORS.ink }}>{userName || "Belum diisi"}</div>
               <div className="text-xs" style={{ color: COLORS.inkSoft }}>{userEmail || "Frinirvan Tracker"}</div>
             </div>
           </div>
@@ -2921,7 +2923,7 @@ function TopBar({ title, subtitle, icon: Icon, iconBg, iconFg, onBack, rightSlot
           </div>
         )}
         <div className="min-w-0">
-          <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: onBack ? 26 : 30, lineHeight: 1.15 }}>{title}</h1>
+          <h1 style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: onBack ? 26 : 30, lineHeight: 1.15 }}>{title}</h1>
           {subtitle && (
             <div className="text-sm mt-0.5" style={{ color: COLORS.inkSoft }}>
               {subtitle}
@@ -2985,7 +2987,7 @@ function SectionCard({ icon: Icon, iconBg, iconFg, title, subtitle, badge, badge
           <Icon size={24} color={iconFg} />
         </div>
         <div className="flex-1 min-w-0">
-          <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 18, color: COLORS.primary, lineHeight: 1.2 }}>
+          <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 18, color: COLORS.primary, lineHeight: 1.2 }}>
             {title}
           </div>
           <div style={{ fontSize: 12.5, color: iconFg, marginTop: 1 }}>{subtitle}</div>
@@ -3074,8 +3076,7 @@ function HomeStat({ icon: Icon, value, label, bg, fg, textColor, onClick }) {
       </span>
       <span
         style={{
-          fontFamily: "'Baloo 2', cursive",
-          fontWeight: 600,
+          fontFamily: DISPLAY_FONT, fontWeight: 400,
           fontSize: 20,
           color: textColor,
           lineHeight: "24px",
@@ -3131,7 +3132,7 @@ function LetterAvatar({ name, status, size = 42, radius = 14, fontSize = 19 }) {
       initial={false}
       animate={{ backgroundColor: meta.bg, color: STATUS_TEXT[status] }}
       transition={{ duration: DUR.fast, ease: EASE.standard }}
-      style={{ width: size, height: size, borderRadius: radius, fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize }}
+      style={{ width: size, height: size, borderRadius: radius, fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize }}
     >
       {(name || "?").trim().charAt(0).toUpperCase() || "?"}
     </motion.div>
@@ -3655,7 +3656,7 @@ function ScanResultSheet({ codes, items, resolve, drafts, setDrafts, onBack, onS
 // Label QR — pilih barang & ukuran, lihat pratinjau lembar A4, lalu
 // cetak atau simpan sebagai gambar.
 // =====================================================================
-const LABEL_FONT = "Outfit, system-ui, sans-serif";
+const LABEL_FONT = "Inter, system-ui, sans-serif";
 
 function LabelSheet({ items, initialIds, onClose }) {
   const sorted = useMemo(() => [...items].sort((a, b) => a.name.localeCompare(b.name, "id")), [items]);
@@ -3802,7 +3803,7 @@ function ItemDetailSheet({ item, activeEntry, onClose, onEdit, onDelete, onAddTo
         <div className="flex items-center" style={{ gap: 14 }}>
           <LetterAvatar name={item.name} status={status} size={52} radius={17} fontSize={24} />
           <div className="flex-1 min-w-0">
-            <div className="truncate" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 24, lineHeight: 1.1 }}>
+            <div className="truncate" style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 24, lineHeight: 1.1 }}>
               {item.name}
             </div>
             <div style={{ fontSize: 13, color: STATUS_TEXT[status], marginTop: 2 }}>{STATUS_META[status].label}</div>
@@ -4390,7 +4391,7 @@ function BuySheet({ entry, item, onClose, onConfirm }) {
             <Check size={20} strokeWidth={2.6} />
           </div>
           <div className="min-w-0">
-            <div className="truncate" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 22, lineHeight: 1.1 }}>
+            <div className="truncate" style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 22, lineHeight: 1.1 }}>
               {item.name} sudah dibeli
             </div>
             <div style={{ fontSize: 13, color: COLORS.inkSoft, marginTop: 2 }}>Berapa yang dibeli?</div>
@@ -4407,7 +4408,7 @@ function BuySheet({ entry, item, onClose, onConfirm }) {
           trackBg={COLORS.soft}
           ink={COLORS.ink}
           inkSoft={COLORS.inkSoft}
-          numberStyle={{ fontFamily: "'Baloo 2', cursive", lineHeight: 1.1 }}
+          numberStyle={{ fontFamily: DISPLAY_FONT, lineHeight: 1.1 }}
         />
 
         <div>
@@ -4921,7 +4922,7 @@ function AgendaPage({ tasks, dueThreshold, search, setSearch, filter, setFilter,
               <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>
                 {new Date().toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })}
               </div>
-              <h1 style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 26, lineHeight: 1.1, color: "#FFFFFF" }}>Agenda Rumah</h1>
+              <h1 style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 26, lineHeight: 1.1, color: "#FFFFFF" }}>Agenda Rumah</h1>
             </div>
             <div className="flex items-center shrink-0" style={{ gap: 6 }}>
               {notifSlot}
@@ -5159,7 +5160,7 @@ function CalendarView({ tasks, dueThreshold, lingering = [], onToggleDone, onOpe
     <div>
       <div style={{ background: AG.card, borderRadius: 22, padding: "14px 12px 12px", boxShadow: AG_CARD_SHADOW }}>
         <div className="flex items-center justify-between" style={{ gap: 8, padding: "0 4px 10px" }}>
-          <div className="min-w-0 capitalize whitespace-nowrap" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 21, lineHeight: 1.1 }}>
+          <div className="min-w-0 capitalize whitespace-nowrap" style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 21, lineHeight: 1.1 }}>
             <RollingNumber value={monthLabel} />
           </div>
           <div className="flex items-center shrink-0" style={{ gap: 6 }}>
@@ -5302,7 +5303,7 @@ function CalendarView({ tasks, dueThreshold, lingering = [], onToggleDone, onOpe
 
       <div className="flex items-center justify-between" style={{ gap: 8, margin: "18px 4px 10px" }}>
         <div className="min-w-0">
-          <div className="capitalize truncate" style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 18, lineHeight: 1.15 }}>
+          <div className="capitalize truncate" style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 18, lineHeight: 1.15 }}>
             <FadeSwap swapKey={selectedDate}>{selectedLabel}</FadeSwap>
           </div>
           <div style={{ fontSize: 12.5, color: AG.muted }}>
@@ -5447,7 +5448,7 @@ function TaskDetailSheet({ task, threshold, onClose, onToggle, onEdit, onDelete 
       <div className="flex flex-col" style={{ gap: 16 }}>
         <div className="flex items-start" style={{ gap: 12 }}>
           <div className="flex-1 min-w-0">
-            <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 23, lineHeight: 1.15 }}>{task.title}</div>
+            <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 23, lineHeight: 1.15 }}>{task.title}</div>
             <div style={{ fontSize: 13, color: line.color, marginTop: 3 }}>{line.text}</div>
           </div>
           <button
@@ -5781,7 +5782,7 @@ function ThresholdModal({ current, onClose, onSubmit }) {
 
   return (
     <Overlay onClose={onClose}>
-      <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 20, color: COLORS.primary }} className="mb-1">
+      <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 20, color: COLORS.primary }} className="mb-1">
         Atur pengingat
       </div>
       <p className="text-sm mb-4" style={{ color: COLORS.inkSoft }}>
@@ -5852,7 +5853,7 @@ function HistoryPanel({ activity, onClose }) {
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center gap-2">
           <ClipboardList size={18} color={COLORS.primary} />
-          <div style={{ fontFamily: "'Baloo 2', cursive", fontWeight: 600, fontSize: 19, color: COLORS.primary }}>Riwayat</div>
+          <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 19, color: COLORS.primary }}>Riwayat</div>
         </div>
         <button onClick={onClose}>
           <X size={18} color={COLORS.inkSoft} />

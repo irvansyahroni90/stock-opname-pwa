@@ -107,7 +107,7 @@ function roundRect(ctx, x, y, w, h, r) {
 }
 
 // Menghasilkan canvas per halaman A4 berisi label untuk `items`.
-export async function renderLabelPages(items, sizeKey, font = "Outfit, system-ui, sans-serif") {
+export async function renderLabelPages(items, sizeKey, font = "Inter, system-ui, sans-serif") {
   const { cols, rows, per, size } = labelsPerPage(sizeKey);
   try {
     if (document.fonts && document.fonts.load) await document.fonts.load(`700 20px ${font}`);

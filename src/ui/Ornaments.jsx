@@ -24,6 +24,10 @@ export const DASH = {
   cardMuted: "#D7E0DD",
 };
 
+// Satu font tampilan (judul) dan satu font UI untuk seluruh aplikasi.
+export const DISPLAY_FONT = "'DM Serif Display', Georgia, serif";
+export const UI_FONT = "'Inter', system-ui, sans-serif";
+
 export const DASH_CARD_SHADOW = "0 10px 24px rgba(24,39,31,0.10)";
 export const DASH_BUTTON_SHADOW = "0 5px 16px rgba(24,39,31,0.10)";
 

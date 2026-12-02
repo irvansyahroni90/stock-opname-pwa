@@ -279,11 +279,11 @@ export function Chip({
 // ---------------------------------------------------------------------
 // SheetHeader — judul jendela + tombol tutup bulat 44px.
 // ---------------------------------------------------------------------
-export function SheetHeader({ title, sub, onClose, titleFont = "'Baloo 2', cursive", closeBg = "#F6F4EC", closeColor = "#6B685F", right }) {
+export function SheetHeader({ title, sub, onClose, titleFont = "'DM Serif Display', Georgia, serif", closeBg = "#F6F4EC", closeColor = "#6B685F", right }) {
   return (
     <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 10, marginBottom: 14 }}>
       <div style={{ minWidth: 0 }}>
-        <div style={{ fontFamily: titleFont, fontWeight: 600, fontSize: 22, lineHeight: 1.15 }}>{title}</div>
+        <div style={{ fontFamily: titleFont, fontWeight: 400, fontSize: 22, lineHeight: 1.15 }}>{title}</div>
         {sub && <div style={{ fontSize: 12.5, opacity: 0.7, marginTop: 2 }}>{sub}</div>}
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: 6, flexShrink: 0 }}>

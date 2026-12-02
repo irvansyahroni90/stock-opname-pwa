@@ -86,6 +86,7 @@ import {
   DUR,
   EASE,
   DASH,
+  DISPLAY_FONT,
 } from "./ui";
 
 // Palet khusus Kas Rumah — hijau hutan pekat dengan aksen oranye.
@@ -124,7 +125,7 @@ const COLORS = {
   iconStockFg: "#2E7D51",
 };
 
-const KAS_FONT = "'Outfit', system-ui, sans-serif";
+const KAS_FONT = "'Inter', system-ui, sans-serif";
 
 // Warna pendar saat transaksi dituju dari beranda/notifikasi.
 const HIGHLIGHT_RGB = "220,138,44";
@@ -1395,7 +1396,7 @@ function KasHero({ layoutId, fadeIn, notifSlot, onBackToPicker, onOpenMenu }) {
           <div className="capitalize truncate" style={{ fontSize: 12.5, color: "rgba(255,255,255,0.72)" }}>
             {todayLabel}
           </div>
-          <h1 style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 24, lineHeight: 1.15, color: "#FFFFFF" }}>Kas Rumah</h1>
+          <h1 style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 26, lineHeight: 1.1, color: "#FFFFFF" }}>Kas Rumah</h1>
         </div>
         {(onBackToPicker || onOpenMenu) && (
           <div className="flex items-center shrink-0" style={{ gap: 6 }}>

@@ -29,6 +29,8 @@ export {
   DASH,
   DASH_CARD_SHADOW,
   DASH_BUTTON_SHADOW,
+  DISPLAY_FONT,
+  UI_FONT,
   HeaderScene,
   CardDecorationStock,
   CardDecorationFinance,
