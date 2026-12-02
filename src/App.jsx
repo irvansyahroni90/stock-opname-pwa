@@ -642,9 +642,9 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
               </div>
               <h1
                 style={{
-                  fontFamily: DISPLAY_FONT,
-                  fontWeight: 400,
-                  fontSize: "clamp(42px, 6vh, 52px)",
+                  fontFamily: APP_FONT,
+                  fontWeight: 600,
+                  fontSize: "clamp(38px, 5.4vh, 46px)",
                   lineHeight: 0.95,
                   letterSpacing: "-0.01em",
                   color: DASH.ink,
@@ -739,7 +739,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
                   <span className="relative block">
                     <span
                       className="block"
-                      style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: "clamp(25px, 3.55vh, 30px)", lineHeight: 1.1, color: c.titleColor }}
+                      style={{ fontFamily: APP_FONT, fontWeight: 600, fontSize: "clamp(22px, 3.1vh, 26px)", lineHeight: 1.1, color: c.titleColor }}
                     >
                       {c.title}
                     </span>
