@@ -491,7 +491,7 @@ function TopBar({ title, onBack, rightSlot, onOpenMenu, onSwitchApp, notifSlot }
         >
           <ArrowLeft size={17} color={COLORS.ink} />
         </button>
-        <h1 className="truncate" style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 26, color: COLORS.primary }}>
+        <h1 className="truncate" style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 26, color: COLORS.primary }}>
           {title}
         </h1>
       </div>
@@ -1335,7 +1335,7 @@ export default function KasRumahApp({
           <Overlay key="confirm-delete" onClose={() => setConfirmDelete(null)}>
             <div className="flex items-center gap-2 mb-2">
               <AlertTriangle size={18} color={COLORS.out} />
-              <div style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 18, color: COLORS.ink }}>Hapus?</div>
+              <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 18, color: COLORS.ink }}>Hapus?</div>
             </div>
             <p className="text-sm mb-4" style={{ color: COLORS.inkSoft }}>
               "{confirmDelete.label}" bakal dihapus permanen.
@@ -1457,7 +1457,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
             )}
           </div>
 
-          <div style={{ fontSize: 33, fontWeight: 600, color: COLORS.ink, marginTop: 8, letterSpacing: "-0.02em" }}>
+          <div style={{ fontFamily: DISPLAY_FONT, fontSize: 36, fontWeight: 400, color: COLORS.ink, marginTop: 8, letterSpacing: "-0.02em" }}>
             <RollingNumber value={fmtRupiah(totals.balance)} />
           </div>
           {totals.hasEquity && (
@@ -1544,7 +1544,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
             style={{ padding: 16, borderRadius: 22, background: COLORS.primary }}
           >
             <ArrowLeftRight size={19} color={COLORS.mint} />
-            <div style={{ fontSize: 13, fontWeight: 600, color: "#fff", marginTop: 8 }}>Catat transfer</div>
+            <div style={{ fontFamily: DISPLAY_FONT, fontSize: 16, fontWeight: 400, color: "#fff", marginTop: 8 }}>Catat transfer</div>
             <div style={{ fontSize: 11, color: "rgba(255,255,255,0.6)", marginTop: 2 }}>Antar dompet</div>
           </button>
           <button
@@ -1553,7 +1553,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
             style={{ padding: 16, borderRadius: 22, background: COLORS.card, border: `1px solid rgba(43,42,37,0.08)` }}
           >
             <Wallet size={19} color={COLORS.accent} />
-            <div style={{ fontSize: 13, fontWeight: 600, color: COLORS.ink, marginTop: 8 }}>Aset</div>
+            <div style={{ fontFamily: DISPLAY_FONT, fontSize: 16, fontWeight: 400, color: COLORS.ink, marginTop: 8 }}>Aset</div>
             <div style={{ fontSize: 11, color: COLORS.inkSoft, marginTop: 2 }}>{walletCount} dompet · emas · saham</div>
           </button>
         </Rise>
@@ -1561,7 +1561,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
         <Rise delay={0.22}>
         {/* Transaksi terbaru */}
         <div className="flex items-center justify-between" style={{ marginTop: 22 }}>
-          <span style={{ fontSize: 17, fontWeight: 600, color: COLORS.ink }}>Transaksi terbaru</span>
+          <span style={{ fontFamily: DISPLAY_FONT, fontSize: 21, fontWeight: 400, color: COLORS.ink }}>Transaksi terbaru</span>
           <button onClick={onSeeAll} className="flex items-center gap-1" style={{ fontSize: 12, fontWeight: 600, color: COLORS.primaryLight }}>
             Lihat semua <ChevronRight size={13} />
           </button>
@@ -1594,7 +1594,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
           style={{ marginTop: 14, background: COLORS.card, borderRadius: 22, boxShadow: TX_CARD_SHADOW, padding: 16 }}
         >
           <div className="flex items-center justify-between" style={{ gap: 8 }}>
-            <span className="flex items-center" style={{ gap: 8, fontSize: 15.5, fontWeight: 600 }}>
+            <span className="flex items-center" style={{ gap: 8, fontFamily: DISPLAY_FONT, fontSize: 19, fontWeight: 400 }}>
               <PieChart size={16} color={COLORS.primary} />
               Aset & analisis
             </span>
@@ -1603,7 +1603,7 @@ function DashboardPage({ assets, onOpenAnalysis, onAdjustBalance, onOpenLog, use
             </span>
           </div>
           <div style={{ fontSize: 12.5, color: COLORS.muted, marginTop: 10 }}>Total aset</div>
-          <div style={{ fontSize: 22, fontWeight: 600, lineHeight: 1.2 }}>
+          <div style={{ fontFamily: DISPLAY_FONT, fontSize: 26, fontWeight: 400, lineHeight: 1.2 }}>
             <RollingNumber value={fmtRupiah(assets.total)} />
           </div>
           <div style={{ marginTop: 10 }}>
@@ -2070,7 +2070,7 @@ function AssetsPage({
         <TopBar title="Aset" onBack={onBack} onOpenMenu={onOpenMenu} onSwitchApp={onSwitchApp} notifSlot={notifSlot} />
         <div style={{ background: COLORS.primary, borderRadius: 20, padding: "14px 16px" }}>
           <div style={{ fontSize: 12, color: "rgba(255,255,255,0.75)" }}>Total aset</div>
-          <div style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 25, color: "#fff", lineHeight: 1.2 }}>
+          <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 25, color: "#fff", lineHeight: 1.2 }}>
             <RollingNumber value={fmtRupiah(snap.total)} />
           </div>
           <div style={{ marginTop: 10 }}>
@@ -2371,7 +2371,7 @@ function AssetChooserSheet({ onClose, onWallet, onGold }) {
   );
   return (
     <Overlay onClose={onClose}>
-      <div style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 19, marginBottom: 14 }}>Tambah aset</div>
+      <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 19, marginBottom: 14 }}>Tambah aset</div>
       <div className="flex flex-col" style={{ gap: 10 }}>
         {opt(Wallet, ASSET_COLORS.kas, "Dompet / rekening / saham", "Tunai, bank, e-wallet, kartu, atau akun saham", onWallet)}
         {opt(Gem, ASSET_COLORS.emas, "Emas", "Dalam gram, nilainya ikut harga emas harian", onGold)}
@@ -2422,7 +2422,7 @@ function GoldSheet({ mode, holding, ownerOptions, goldIndex, goldBasis, saving, 
     <Overlay onClose={onClose}>
       <div className="flex flex-col" style={{ gap: 16 }}>
         <div className="flex items-center justify-between" style={{ gap: 10 }}>
-          <div style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 20 }}>{mode === "edit" ? "Edit emas" : "Tambah emas"}</div>
+          <div style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 20 }}>{mode === "edit" ? "Edit emas" : "Tambah emas"}</div>
           <button
             type="button"
             aria-label="Tutup"
@@ -2722,7 +2722,7 @@ function PeriodSheet({ draftPeriod, setDraftPeriod, draftFrom, setDraftFrom, dra
 
   return (
     <Overlay onClose={onClose}>
-      <div className="text-center pb-2" style={{ fontFamily: KAS_FONT, fontWeight: 600, fontSize: 16, color: COLORS.ink }}>
+      <div className="text-center pb-2" style={{ fontFamily: DISPLAY_FONT, fontWeight: 400, fontSize: 16, color: COLORS.ink }}>
         Periode
       </div>
 

@@ -2171,7 +2171,7 @@ export default function App() {
                           <ScanLine size={19} />
                         </span>
                         <span className="min-w-0">
-                          <span className="block" style={{ fontSize: 14.5, fontWeight: 600, lineHeight: 1.2 }}>Scan label</span>
+                          <span className="block" style={{ fontFamily: DISPLAY_FONT, fontSize: 18, fontWeight: 400, lineHeight: 1.2 }}>Scan label</span>
                           <span className="block truncate" style={{ fontSize: 11.5, opacity: 0.72 }}>Banyak sekaligus</span>
                         </span>
                       </motion.button>
@@ -2185,7 +2185,7 @@ export default function App() {
                       >
                         <QrCode size={20} className="shrink-0" />
                         <span className="min-w-0">
-                          <span className="block" style={{ fontSize: 14.5, fontWeight: 600, lineHeight: 1.2 }}>Label QR</span>
+                          <span className="block" style={{ fontFamily: DISPLAY_FONT, fontSize: 18, fontWeight: 400, lineHeight: 1.2 }}>Label QR</span>
                           <span className="block truncate" style={{ fontSize: 11.5, color: COLORS.inkSoft }}>Cetak</span>
                         </span>
                       </motion.button>
@@ -3830,13 +3830,13 @@ function ItemDetailSheet({ item, activeEntry, onClose, onEdit, onDelete, onAddTo
             <div className="grid" style={{ gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: 8 }}>
               <div style={{ background: COLORS.soft, borderRadius: 16, padding: "12px 14px" }}>
                 <div style={{ fontSize: 12, color: COLORS.inkSoft }}>Sisa sekarang</div>
-                <div style={{ fontSize: 22, fontWeight: 600, marginTop: 2 }}>
+                <div style={{ fontFamily: DISPLAY_FONT, fontSize: 24, fontWeight: 400, marginTop: 2 }}>
                   {fmtQty(qty)} <span style={{ fontSize: 13, fontWeight: 500, color: COLORS.inkSoft }}>{item.unit}</span>
                 </div>
               </div>
               <div style={{ background: COLORS.soft, borderRadius: 16, padding: "12px 14px" }}>
                 <div style={{ fontSize: 12, color: COLORS.inkSoft }}>Batas minimum</div>
-                <div style={{ fontSize: 22, fontWeight: 600, marginTop: 2 }}>
+                <div style={{ fontFamily: DISPLAY_FONT, fontSize: 24, fontWeight: 400, marginTop: 2 }}>
                   {min > 0 ? fmtQty(min) : "–"} {min > 0 && <span style={{ fontSize: 13, fontWeight: 500, color: COLORS.inkSoft }}>{item.unit}</span>}
                 </div>
               </div>
