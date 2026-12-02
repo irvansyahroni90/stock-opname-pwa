@@ -532,7 +532,7 @@ function CardGlyphs({ icons, tint, solid, glyphColor }) {
           className="flex items-center justify-center"
           // Dua kotak diberi latar pekat, dua sisanya terang — persis pola
           // selang-seling pada desain.
-          style={{ width: 46, height: 46, borderRadius: 16, background: i === 0 || i === 3 ? tint : solid }}
+          style={{ width: "clamp(38px, 5.45vh, 46px)", height: "clamp(38px, 5.45vh, 46px)", borderRadius: 16, background: i === 0 || i === 3 ? tint : solid }}
         >
           <Ic size={20} color={glyphColor} />
         </span>
@@ -540,6 +540,9 @@ function CardGlyphs({ icons, tint, solid, glyphColor }) {
     </div>
   );
 }
+
+// Jarak header ke kartu pertama; menyusut di layar pendek.
+const CARDS_GAP_TOP = "clamp(24px, 4.7vh, 40px)";
 
 // returning: { key, morph } — kartu mana yang baru ditinggalkan, dan apakah
 // kartu sambutannya tadi terlihat (kalau ya, kartu ini mengerut kembali dari
@@ -618,7 +621,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
 
       <div
         className="relative max-w-2xl mx-auto w-full flex flex-col flex-1 min-h-0 px-5"
-        style={{ paddingTop: "calc(env(safe-area-inset-top) + 14px)", paddingBottom: "max(30px, calc(env(safe-area-inset-bottom) + 10px))" }}
+        style={{ paddingTop: "calc(env(safe-area-inset-top) + 14px)", paddingBottom: "max(clamp(36px, 6.6vh, 56px), calc(env(safe-area-inset-bottom) + 28px))" }}
       >
         {/* zIndex: panel notifikasi di header harus tetap di atas kartu. */}
         <motion.div
@@ -628,7 +631,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
           animate={{ opacity: 1, y: 0, transition: { ...SPRING.page, delay: 0.04 } }}
           exit={{ opacity: 0, transition: EXIT }}
         >
-          <HeaderScene />
+          <HeaderScene bottomOffset={CARDS_GAP_TOP} />
           <div className="relative flex items-start justify-between gap-3" style={{ zIndex: 1 }}>
             <div className="min-w-0">
               <div style={{ fontSize: 14.5, color: DASH.muted }}>
@@ -686,7 +689,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
 
         {/* Ketiga kartu berbagi sisa tinggi layar secara merata, jadi selalu
             muat tanpa perlu digulir — berapa pun tinggi layar HP-nya. */}
-        <div className="relative flex flex-col flex-1 min-h-0" style={{ marginTop: 20, gap: 14 }}>
+        <div className="relative flex flex-col flex-1 min-h-0" style={{ marginTop: CARDS_GAP_TOP, gap: 14 }}>
           {cards.map((c, i) => {
             const Icon = c.icon;
             const isReturning = i === returnIdx;
@@ -726,7 +729,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
                   <c.Decor />
                   <span
                     className="absolute flex items-center justify-center"
-                    style={{ left: 18, top: 18, width: 56, height: 56, borderRadius: 19, background: c.iconBg }}
+                    style={{ left: 18, top: 18, width: "clamp(48px, 6.6vh, 56px)", height: "clamp(48px, 6.6vh, 56px)", borderRadius: 19, background: c.iconBg }}
                   >
                     <Icon size={26} color={c.iconFg} />
                   </span>
@@ -734,7 +737,7 @@ function AppPicker({ userName, onPick, onLogout, notifSlot, returning }) {
                   <span className="relative block">
                     <span
                       className="block"
-                      style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontWeight: 400, fontSize: 30, lineHeight: 1.1, color: c.titleColor }}
+                      style={{ fontFamily: "'DM Serif Display', Georgia, serif", fontWeight: 400, fontSize: "clamp(25px, 3.55vh, 30px)", lineHeight: 1.1, color: c.titleColor }}
                     >
                       {c.title}
                     </span>
